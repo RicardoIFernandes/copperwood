@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copperwood — Automation, optimization and AI for small businesses</title>
+  <meta name="description" content="Copperwood sends an engineer to your business to automate busywork, optimize operations, simulate decisions, and use math and AI to grow profit. First visit and first automation free. No contract.">
+  <meta property="og:title" content="Copperwood — Automation, optimization and AI for small businesses">
+  <meta property="og:description" content="We come to you, find where time and money leak, and build your first automation free. No contract.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero.jpg">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #051C2C;
+      --navy-2: #0A2A42;
+      --navy-3: #12395A;
+      --blue: #2251FF;
+      --blue-dark: #1A40D6;
+      --copper: #C8834B;
+      --copper-soft: #F6EDE4;
+      --ink: #141A1F;
+      --muted: #58636D;
+      --line: #E2E6EA;
+      --bg-soft: #F5F6F8;
+      --white: #FFFFFF;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { overflow-x: hidden; margin: 0; font-family: var(--sans); color: var(--ink); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; font-size: 16px; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+    h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.12; margin: 0; letter-spacing: -0.015em; }
+    p { margin: 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--copper); margin-bottom: 18px; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--copper); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 15px; padding: 15px 24px; border-radius: 2px; transition: background .15s, color .15s, border-color .15s, transform .15s; border: 1px solid transparent; cursor: pointer; }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.35); }
+    .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,.06); }
+    .btn-small { padding: 10px 18px; font-size: 14px; }
+    .arrow { transition: transform .15s; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    /* Nav */
+    header.nav { position: sticky; top: 0; z-index: 20; background: rgba(5,28,44,.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.07); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--white); }
+    .brand img { width: 34px; height: 34px; }
+    .brand span { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: -.01em; }
+    .nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; align-items: center; }
+    .nav ul a { text-decoration: none; color: rgba(255,255,255,.75); font-size: 14.5px; font-weight: 500; }
+    .nav ul a:hover { color: var(--white); }
+    .nav ul .btn { color: var(--white); }
+
+    /* Hero */
+    .hero { background: var(--navy); color: var(--white); position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 640px; }
+    .hero-text { padding: 104px 56px 96px 0; display: flex; flex-direction: column; justify-content: center; }
+    .hero h1 { font-size: clamp(42px, 5.4vw, 70px); }
+    .hero h1 em { font-style: italic; font-weight: 400; color: var(--copper); }
+    .hero .lead { font-size: 19.5px; color: rgba(255,255,255,.76); max-width: 50ch; margin: 28px 0 40px; }
+    .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-photo { position: relative; margin-right: calc((100vw - min(100vw, var(--max))) / -2 - 28px); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% center; }
+    .hero-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy) 0%, rgba(5,28,44,.35) 22%, rgba(5,28,44,0) 50%); z-index: 1; }
+    .hero-badge { position: absolute; left: 40px; bottom: 40px; z-index: 2; background: var(--white); color: var(--ink); padding: 20px 24px; max-width: 290px; border-left: 4px solid var(--copper); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+    .hero-badge strong { display: block; font-family: var(--serif); font-size: 20px; color: var(--navy); margin-bottom: 4px; }
+    .hero-badge span { font-size: 14px; color: var(--muted); }
+
+    /* Offer strip */
+    .strip { background: var(--navy-2); color: var(--white); }
+    .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .strip-item { padding: 34px 28px 34px 0; }
+    .strip-item + .strip-item { padding-left: 28px; border-left: 1px solid rgba(255,255,255,.1); }
+    .strip-item .big { font-family: var(--serif); font-size: 40px; font-weight: 600; line-height: 1; color: var(--white); }
+    .strip-item .big small { font-size: 18px; color: var(--copper); font-weight: 600; }
+    .strip-item p { color: rgba(255,255,255,.65); font-size: 14.5px; margin-top: 10px; }
+
+    /* Sections */
+    section { padding: 112px 0; }
+    .section-head { max-width: 720px; margin-bottom: 64px; }
+    .section-head h2 { font-size: clamp(32px, 4vw, 48px); }
+    .section-head p { font-size: 18.5px; color: var(--muted); margin-top: 20px; }
+    .dark { background: var(--navy); color: var(--white); }
+    .dark .section-head p { color: rgba(255,255,255,.7); }
+    .soft { background: var(--bg-soft); }
+
+    /* Capability rows */
+    .cap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
+    .cap:first-of-type { border-top: none; padding-top: 0; }
+    .cap.flip .cap-photo { order: 2; }
+    .cap-photo { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
+    .cap-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .cap:hover .cap-photo img { transform: scale(1.03); }
+    .cap-photo .num { position: absolute; top: 0; left: 0; background: var(--navy); color: var(--white); font-family: var(--serif); font-size: 18px; font-weight: 600; padding: 14px 18px; }
+    .cap h3 { font-size: clamp(28px, 3vw, 36px); color: var(--navy); }
+    .cap .kicker { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+    .cap .desc { color: var(--muted); font-size: 17px; margin: 16px 0 24px; }
+    .cap ul.bul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+    .cap ul.bul li { position: relative; padding-left: 20px; font-size: 15px; }
+    .cap ul.bul li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; background: var(--copper); }
+    .example { background: var(--bg-soft); border-left: 3px solid var(--navy); padding: 22px 24px; }
+    .example .label { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); margin-bottom: 10px; }
+    .example p { font-size: 15px; color: var(--ink); }
+    .ba { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin-top: 16px; }
+    .ba div { background: var(--white); padding: 12px 14px; font-size: 13.5px; border: 1px solid var(--line); }
+    .ba div b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .ba div.after b { color: var(--copper); }
+    .ba div.after { border-color: var(--copper); }
+    .ba .to { color: var(--copper); font-size: 20px; }
+
+    /* Industries */
+    .ind-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .ind { background: var(--navy-2); display: flex; flex-direction: column; }
+    .ind-img { aspect-ratio: 16 / 10; overflow: hidden; position: relative; }
+    .ind-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .ind:hover .ind-img img { transform: scale(1.05); }
+    .ind-body { padding: 26px 26px 30px; }
+    .ind h3 { font-size: 22px; margin-bottom: 14px; }
+    .ind ul { list-style: none; padding: 0; margin: 0; }
+    .ind li { font-size: 14.5px; color: rgba(255,255,255,.75); padding: 8px 0; border-top: 1px solid rgba(255,255,255,.1); display: flex; gap: 10px; }
+    .ind li::before { content: "→"; color: var(--copper); }
+
+    /* Quick wins */
+    .wins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .win { background: var(--white); padding: 28px 28px 26px; display: flex; flex-direction: column; }
+    .win .ico { width: 40px; height: 40px; display: grid; place-items: center; background: var(--copper-soft); color: var(--copper); margin-bottom: 18px; }
+    .win .ico svg { width: 20px; height: 20px; }
+    .win h4 { font-size: 19px; color: var(--navy); margin-bottom: 8px; }
+    .win p { color: var(--muted); font-size: 14.5px; flex: 1; }
+    .win .save { margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--blue); }
+    .fineprint { font-size: 13px; color: var(--muted); margin-top: 20px; }
+
+    /* Calculator */
+    .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--white); box-shadow: 0 30px 80px rgba(5,28,44,.12); }
+    .calc-in { padding: 48px; }
+    .calc-out { background: var(--navy); color: var(--white); padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+    .field { margin-bottom: 30px; }
+    .field label { display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; margin-bottom: 12px; }
+    .field label output { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--navy); }
+    input[type=range] { width: 100%; accent-color: var(--blue); height: 4px; }
+    .calc-out .k { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--copper); font-weight: 600; }
+    .calc-out .v { font-family: var(--serif); font-size: clamp(44px, 5vw, 64px); font-weight: 600; line-height: 1.05; margin: 8px 0 6px; }
+    .calc-out .sub { color: rgba(255,255,255,.65); font-size: 15px; }
+    .calc-out hr { border: none; border-top: 1px solid rgba(255,255,255,.12); margin: 30px 0; }
+    .calc-out .v2 { font-family: var(--serif); font-size: 32px; font-weight: 600; color: var(--copper); }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: step; }
+    .step { border-top: 2px solid var(--navy); padding-top: 26px; }
+    .step::before { counter-increment: step; content: "0" counter(step); display: block; font-family: var(--serif); font-size: 44px; font-weight: 600; color: var(--line); line-height: 1; margin-bottom: 16px; }
+    .step h3 { font-size: 21px; margin-bottom: 10px; color: var(--navy); }
+    .step p { color: var(--muted); font-size: 15.5px; }
+    .step .tag { display: inline-block; margin-top: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; background: var(--copper-soft); color: var(--copper); }
+    .step .tag.pay { background: #E9EEFF; color: var(--blue); }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 72px; }
+    details { border-bottom: 1px solid var(--line); padding: 24px 0; }
+    details:first-child { border-top: 1px solid var(--line); }
+    summary { cursor: pointer; list-style: none; font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--navy); display: flex; justify-content: space-between; gap: 24px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: var(--sans); font-weight: 400; color: var(--blue); font-size: 26px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); margin-top: 14px; max-width: 64ch; }
+
+    /* Contact */
+    .contact { position: relative; color: var(--white); background: var(--navy); overflow: hidden; }
+    .contact-bg { position: absolute; inset: 0; }
+    .contact-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .18; }
+    .contact-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,28,44,.6), var(--navy)); }
+    .contact .wrap { position: relative; }
+    .contact h2 { font-size: clamp(36px, 5vw, 58px); max-width: 17ch; }
+    .contact .lead { font-size: 19px; color: rgba(255,255,255,.76); max-width: 54ch; margin: 24px 0 40px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); margin-top: 64px; }
+    .contact-card { background: rgba(5,28,44,.92); padding: 30px 32px; text-decoration: none; display: block; transition: background .15s; }
+    .contact-card:hover { background: var(--navy-3); }
+    .contact-card .label { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--copper); }
+    .contact-card .value { display: block; font-family: var(--serif); font-size: 22px; margin-top: 8px; color: var(--white); word-break: break-word; }
+
+    footer { background: #03121D; color: rgba(255,255,255,.5); font-size: 13.5px; padding: 40px 0; }
+    footer .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    footer .brand span { font-size: 19px; }
+    footer .brand img { width: 26px; height: 26px; }
+    footer .credits { margin-top: 20px; font-size: 12px; color: rgba(255,255,255,.35); }
+    footer .credits a { color: rgba(255,255,255,.5); }
+
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .hero-grid > * { min-width: 0; }
+      .hero-text { padding: 80px 0 56px; }
+      .hero-photo { margin: 0 -28px; height: 380px; }
+      .hero-photo::before { background: linear-gradient(180deg, var(--navy) 0%, rgba(5,28,44,0) 35%); }
+      .strip-grid { grid-template-columns: 1fr 1fr; }
+      .strip-item:nth-child(3) { padding-left: 0; border-left: none; }
+      .cap, .cap.flip { grid-template-columns: 1fr; gap: 36px; }
+      .cap.flip .cap-photo { order: 0; }
+      .ind-grid, .wins { grid-template-columns: 1fr 1fr; }
+      .calc { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .faq-grid { grid-template-columns: 1fr; gap: 0; }
+    }
+    @media (max-width: 680px) {
+      .nav ul li:not(:last-child) { display: none; }
+      section { padding: 80px 0; }
+      .strip-grid, .ind-grid, .wins, .steps, .contact-grid { grid-template-columns: 1fr; }
+      .strip-item, .strip-item + .strip-item { padding: 24px 0; border-left: none; border-bottom: 1px solid rgba(255,255,255,.1); }
+      .cap ul.bul { grid-template-columns: 1fr; }
+      .ba { grid-template-columns: 1fr; }
+      .ba .to { transform: rotate(90deg); justify-self: center; }
+      .calc-in, .calc-out { padding: 32px 24px; }
+      .hero-badge { left: 20px; right: 20px; bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo-mark.svg" alt=""><span>Copperwood</span></a>
+    <ul>
+      <li><a href="#services">What we do</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#quick-wins">Quick wins</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a class="btn btn-primary btn-small" href="#contact">Talk to us</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Forward-deployed engineering for small businesses</p>
+        <h1>Less busywork. <em>More profit.</em></h1>
+        <p class="lead">We send an engineer to your shop, kitchen, or office to see how work really gets done. Then we use automation, AI, and practical math to save you hours every week and money every month.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#contact">Book a free visit <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#services">See what we do</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/img/hero.jpg" alt="A machinist working in a small manufacturing workshop">
+        <div class="hero-badge">
+          <strong>Your first automation is free.</strong>
+          <span>We build it and run it for you. No contract, no obligation.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER STRIP -->
+  <div class="strip">
+    <div class="wrap strip-grid">
+      <div class="strip-item"><div class="big">$0</div><p>On-site visit to map where your time and money go.</p></div>
+      <div class="strip-item"><div class="big">$0</div><p>Your first automation, built and running.</p></div>
+      <div class="strip-item"><div class="big">0</div><p>Long-term contracts. Cancel any time.</p></div>
+      <div class="strip-item"><div class="big">24<small>/7</small></div><p>We host, monitor, and update every automation for you.</p></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What we do</p>
+        <h2>Five ways we put time and money back in your business.</h2>
+        <p>Big companies have teams of engineers and analysts for this. Small businesses have the same problems, just without the team. That's where we come in.</p>
+      </div>
+
+      <!-- 1 Automation -->
+      <div class="cap">
+        <div class="cap-photo"><img src="assets/img/shop.jpg" alt="A shop owner using a tablet at the front counter with a customer" loading="lazy"><span class="num">01</span></div>
+        <div>
+          <p class="kicker">Automation</p>
+          <h3>Stop doing the same task twice.</h3>
+          <p class="desc">If someone on your team copies, pastes, re-types, or chases the same thing every week, it can probably run on its own. We connect the tools you already use so the work moves without anyone pushing it.</p>
+          <ul class="bul">
+            <li>Quotes and invoices</li>
+            <li>Order and booking flow</li>
+            <li>Payment reminders</li>
+            <li>Data entry between systems</li>
+            <li>Supplier purchase orders</li>
+            <li>Weekly reports</li>
+          </ul>
+          <div class="example">
+            <p class="label">Example</p>
+            <p>A small print shop writes every quote by hand from emails and then types the job into its spreadsheet and its invoicing tool.</p>
+            <div class="ba">
+              <div><b>Before</b>Quote, re-type, invoice: about 25 minutes per job</div>
+              <span class="to">→</span>
+              <div class="after"><b>After</b>Quote form fills the sheet and invoice automatically: about 3 minutes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Optimization -->
+      <div class="cap flip">
+        <div class="cap-photo"><img src="assets/img/warehouse.jpg" alt="Aisle of a stockroom with shelves full of boxes" loading="lazy"><span class="num">02</span></div>
+        <div>
+          <p class="kicker">Optimization</p>
+          <h3>Get more out of what you already have.</h3>
+          <p class="desc">Most businesses decide stock levels, schedules, and routes by gut feel. Optimization finds the best answer with math: less cash sitting on shelves, less overtime, less wasted material, fewer miles driven.</p>
+          <ul class="bul">
+            <li>Inventory and reorder points</li>
+            <li>Staff and shift scheduling</li>
+            <li>Production sequencing</li>
+            <li>Delivery routes</li>
+            <li>Cutting plans to cut scrap</li>
+            <li>Machine and room allocation</li>
+          </ul>
+          <div class="example">
+            <p class="label">Example</p>
+            <p>A parts distributor reorders whenever a shelf "looks low". Some items run out while others sit for months.</p>
+            <div class="ba">
+              <div><b>Before</b>Frequent stock-outs and cash tied up in slow items</div>
+              <span class="to">→</span>
+              <div class="after"><b>After</b>Reorder points set from real sales data, with alerts when it's time to buy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Simulation -->
+      <div class="cap">
+        <div class="cap-photo"><img src="assets/img/assembly.jpg" alt="Workers at stations on a small production line" loading="lazy"><span class="num">03</span></div>
+        <div>
+          <p class="kicker">Simulation</p>
+          <h3>Test the decision before you pay for it.</h3>
+          <p class="desc">Should you buy another machine, hire a second shift, or take that big order? A simulation models your real operation on a computer, so you can try the idea a thousand times and see what happens before risking real money.</p>
+          <ul class="bul">
+            <li>New equipment payback</li>
+            <li>Bottlenecks on the floor</li>
+            <li>Hiring and capacity plans</li>
+            <li>Cash-flow scenarios</li>
+            <li>Big-order "what ifs"</li>
+            <li>Layout and queue changes</li>
+          </ul>
+          <div class="example">
+            <p class="label">Example</p>
+            <p>A small manufacturer thinks it needs a second machine to keep up with orders.</p>
+            <div class="ba">
+              <div><b>Before</b>A large equipment purchase based on a hunch</div>
+              <span class="to">→</span>
+              <div class="after"><b>After</b>Simulation shows the real bottleneck is the packing station, which is a much cheaper fix</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Math for profit -->
+      <div class="cap flip">
+        <div class="cap-photo"><img src="assets/img/lathe.jpg" alt="Close-up of a CNC lathe machining a metal part" loading="lazy"><span class="num">04</span></div>
+        <div>
+          <p class="kicker">Math for profit</p>
+          <h3>Know which jobs actually make you money.</h3>
+          <p class="desc">Many small businesses are busy but not as profitable as they should be. We build simple models of your real costs, so you can price with confidence, drop the work that loses money, and push the work that pays.</p>
+          <ul class="bul">
+            <li>True cost per job or product</li>
+            <li>Pricing and quote calculators</li>
+            <li>Margin by customer</li>
+            <li>Break-even analysis</li>
+            <li>Demand forecasting</li>
+            <li>Discount and promo impact</li>
+          </ul>
+          <div class="example">
+            <p class="label">Example</p>
+            <p>A machine shop prices every job at the same hourly rate, whatever the material or setup time.</p>
+            <div class="ba">
+              <div><b>Before</b>Short, complex jobs quietly lose money</div>
+              <span class="to">→</span>
+              <div class="after"><b>After</b>A quote calculator that includes setup, material, and machine time, so every job has a real margin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 AI -->
+      <div class="cap">
+        <div class="cap-photo"><img src="assets/img/owner.jpg" alt="A small shop owner working at her counter" loading="lazy"><span class="num">05</span></div>
+        <div>
+          <p class="kicker">AI assistants</p>
+          <h3>An extra pair of hands that never sleeps.</h3>
+          <p class="desc">Modern AI can read emails, invoices, and messages, write drafts, and answer common questions. We set it up for the specific jobs that slow you down, with you staying in control of what goes out.</p>
+          <ul class="bul">
+            <li>Answer customer FAQs</li>
+            <li>Read invoices and receipts</li>
+            <li>Draft quotes and emails</li>
+            <li>Sort and route your inbox</li>
+            <li>Summarize calls and meetings</li>
+            <li>Write product descriptions</li>
+          </ul>
+          <div class="example">
+            <p class="label">Example</p>
+            <p>A florist answers the same questions about prices, delivery areas, and opening hours on WhatsApp all day.</p>
+            <div class="ba">
+              <div><b>Before</b>The owner stops working every few minutes to reply</div>
+              <span class="to">→</span>
+              <div class="after"><b>After</b>An AI assistant answers the common questions and passes real orders to the owner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section id="industries" class="dark">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Who we help</p>
+        <h2>Built for small industry and local business.</h2>
+        <p>We work with teams that make, cook, sell, and deliver: businesses that run on real work, not on software.</p>
+      </div>
+      <div class="ind-grid">
+        <article class="ind">
+          <div class="ind-img"><img src="assets/img/laser.jpg" alt="Industrial laser cutter working on a metal sheet" loading="lazy"></div>
+          <div class="ind-body">
+            <h3>Small manufacturing</h3>
+            <ul><li>Job costing and quoting</li><li>Production scheduling</li><li>Material and scrap optimization</li></ul>
+          </div>
+        </article>
+        <article class="ind">
+          <div class="ind-img"><img src="assets/img/cutting.jpg" alt="Machine cutting a piece of metal" loading="lazy"></div>
+          <div class="ind-body">
+            <h3>Machine shops & fabrication</h3>
+            <ul><li>Quote calculator by setup and machine time</li><li>Work orders from email to shop floor</li><li>Machine use and bottleneck tracking</li></ul>
+          </div>
+        </article>
+        <article class="ind">
+          <div class="ind-img"><img src="assets/img/chef.jpg" alt="Chef chopping vegetables in a restaurant kitchen" loading="lazy"></div>
+          <div class="ind-body">
+            <h3>Restaurants & catering</h3>
+            <ul><li>Recipe costing and menu pricing</li><li>Prep lists from forecasted covers</li><li>Supplier orders and food-waste tracking</li></ul>
+          </div>
+        </article>
+        <article class="ind">
+          <div class="ind-img"><img src="assets/img/bakery.jpg" alt="Fresh bread on bakery display shelves" loading="lazy"></div>
+          <div class="ind-body">
+            <h3>Bakeries & food production</h3>
+            <ul><li>Daily batch planning to cut leftovers</li><li>Wholesale orders collected automatically</li><li>Ingredient cost and margin per product</li></ul>
+          </div>
+        </article>
+        <article class="ind">
+          <div class="ind-img"><img src="assets/img/boxes.jpg" alt="Plastic storage bins on warehouse shelves" loading="lazy"></div>
+          <div class="ind-body">
+            <h3>Distribution & wholesale</h3>
+            <ul><li>Reorder points and stock alerts</li><li>Delivery route planning</li><li>Order entry from email and PDF</li></ul>
+          </div>
+        </article>
+        <article class="ind">
+          <div class="ind-img"><img src="assets/img/cafe.jpg" alt="Interior of a cafe with wooden tables" loading="lazy"></div>
+          <div class="ind-body">
+            <h3>Retail, cafés & services</h3>
+            <ul><li>Bookings, reminders, and reviews</li><li>Staff scheduling by expected traffic</li><li>AI replies on WhatsApp and Instagram</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK WINS -->
+  <section id="quick-wins" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Quick wins</p>
+        <h2>Small automations, big difference.</h2>
+        <p>Many of the best automations are small. Here are a few we can often set up in days, not months. Any of them could be your free first one.</p>
+      </div>
+      <div class="wins">
+        <div class="win">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+          <h4>Invoice and receipt reader</h4>
+          <p>Snap a photo or forward a PDF. AI pulls out the supplier, date, items, and totals and drops them into your books.</p>
+          <span class="save">Saves hours of data entry each month</span>
+        </div>
+        <div class="win">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h4>WhatsApp FAQ assistant</h4>
+          <p>Answers prices, hours, and availability day and night, and hands real orders to you.</p>
+          <span class="save">Fewer interruptions, faster replies</span>
+        </div>
+        <div class="win">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h4>Instant quote calculator</h4>
+          <p>Enter the job details and get a price that covers material, labor, and margin, plus a ready-to-send PDF.</p>
+          <span class="save">Quotes in minutes, not hours</span>
+        </div>
+        <div class="win">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h4>Late-payment chaser</h4>
+          <p>Polite reminders go out automatically when an invoice is overdue, and stop as soon as it's paid.</p>
+          <span class="save">Get paid sooner, without the awkward calls</span>
+        </div>
+        <div class="win">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h4>Monday morning dashboard</h4>
+          <p>Sales, costs, stock, and cash in one page that updates itself and lands in your inbox every week.</p>
+          <span class="save">No more building reports by hand</span>
+        </div>
+        <div class="win">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></div>
+          <h4>Low-stock alerts</h4>
+          <p>Get a message before you run out, with a suggested order quantity based on how fast each item sells.</p>
+          <span class="save">Fewer stock-outs, less overstock</span>
+        </div>
+        <div class="win">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <h4>Booking and reminder flow</h4>
+          <p>Customers book online, get confirmations and reminders, and you get fewer no-shows.</p>
+          <span class="save">Fuller calendar, fewer phone calls</span>
+        </div>
+        <div class="win">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 8h8M8 12h5"/></svg></div>
+          <h4>Email order intake</h4>
+          <p>Orders that arrive by email or PDF are read by AI and turned into clean entries in your order sheet.</p>
+          <span class="save">No more re-typing orders</span>
+        </div>
+        <div class="win">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z"/></svg></div>
+          <h4>Review request sender</h4>
+          <p>Happy customers get a friendly review request after each visit or delivery, at the right moment.</p>
+          <span class="save">More reviews with zero effort</span>
+        </div>
+      </div>
+      <p class="fineprint">Every business is different. We'll tell you what's realistic for yours after the free visit.</p>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calculator">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Do the math</p>
+        <h2>What is busywork costing you?</h2>
+        <p>Move the sliders to estimate how much repetitive work costs your business each year.</p>
+      </div>
+      <div class="calc">
+        <div class="calc-in">
+          <div class="field">
+            <label for="people">People doing repetitive tasks <output id="o-people">3</output></label>
+            <input type="range" id="people" min="1" max="30" value="3">
+          </div>
+          <div class="field">
+            <label for="hours">Hours of busywork per person, per week <output id="o-hours">6</output></label>
+            <input type="range" id="hours" min="1" max="30" value="6">
+          </div>
+          <div class="field">
+            <label for="rate">Cost per hour (wage + overhead) <output id="o-rate">$30</output></label>
+            <input type="range" id="rate" min="15" max="120" step="5" value="30">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="share">Share we could automate <output id="o-share">40%</output></label>
+            <input type="range" id="share" min="10" max="80" step="5" value="40">
+          </div>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <p class="k">Busywork cost per year</p>
+          <p class="v" id="r-cost">$28,080</p>
+          <p class="sub" id="r-hours">936 hours a year spent on repetitive work</p>
+          <hr>
+          <p class="k">Potential yearly savings</p>
+          <p class="v2" id="r-save">$11,232</p>
+          <p class="sub" id="r-save-h">About 374 hours back for your team</p>
+          <a class="btn btn-primary" href="#contact" style="margin-top:32px; align-self:flex-start">Find out for real, free <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <p class="fineprint">This is a rough estimate based on your inputs, not a promise. The free visit gives you real numbers.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>An engineer who works next to you, not from a slide deck.</h2>
+        <p>Large companies have forward-deployed engineers who sit with their teams and build what they need. We bring that model to small businesses.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>We visit</h3><p>We spend time at your business and watch how work really gets done: the spreadsheets, the inboxes, the copy-and-paste.</p><span class="tag">Free</span></div>
+        <div class="step"><h3>We pick one win</h3><p>Together we choose the task that costs you the most time or money and is quick to fix.</p><span class="tag">Free</span></div>
+        <div class="step"><h3>We build it</h3><p>We build it with the tools you already use, test it with your team, and hand it over working.</p><span class="tag">Free</span></div>
+        <div class="step"><h3>You decide</h3><p>Like it? Each additional automation is a simple monthly fee. We host it, watch it, and keep it running. Cancel any time.</p><span class="tag pay">Monthly plan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Common questions</h2>
+        <p>Something else on your mind? <a href="#contact" style="color:var(--blue)">Just ask us.</a></p>
+      </div>
+      <div>
+        <details><summary>Is the first automation really free?</summary><p>Yes. The first visit and the first automation cost nothing, and you don't sign anything. It's how we show you what's possible.</p></details>
+        <details><summary>What happens after the first one?</summary><p>If you want more, each additional automation is a simple monthly subscription. It covers building it, hosting it, monitoring it, and fixing or updating it when your business changes. We agree on the price before we start, so there are no surprises.</p></details>
+        <details><summary>Do I need to buy new software?</summary><p>Usually not. We start with the tools you already use: email, spreadsheets, WhatsApp, and your booking, inventory, or accounting system.</p></details>
+        <details><summary>I'm not a tech person. Is that a problem?</summary><p>Not at all. That's exactly who we work with. We explain everything in plain language and train your team until they're comfortable.</p></details>
+        <details><summary>Is my data safe?</summary><p>Yes. Your data stays yours. We only connect to what the automation needs, keep it secure, and you can remove our access at any time.</p></details>
+        <details><summary>Where do the automations run?</summary><p>We host and run them for you, so you don't need servers, software, or anyone technical on your team. Your tools connect to them securely, and we keep them monitored and up to date.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="contact-bg"><img src="assets/img/racks.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <p class="eyebrow">Talk to us</p>
+      <h2>Let's find the first thing to automate.</h2>
+      <p class="lead">Tell us a little about your business and we'll set up a free visit. No pitch deck, no contract. Just a conversation and one free automation.</p>
+      <a class="btn btn-primary" href="mailto:hello@copperwood.cloud?subject=Free%20visit%20request">Book a free visit <span class="arrow">→</span></a>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:hello@copperwood.cloud"><span class="label">Email</span><span class="value">hello@copperwood.cloud</span></a>
+        <a class="contact-card" href="tel:+13463427887"><span class="label">Phone</span><span class="value">+1 (346) 342-7887</span></a>
+        <a class="contact-card" href="https://wa.me/13463427887" target="_blank" rel="noopener"><span class="label">WhatsApp</span><span class="value">Message us →</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#top"><img src="assets/logo-mark.svg" alt=""><span>Copperwood</span></a>
+      <span>&copy; 2026 Copperwood. Automation, optimization, and AI for small businesses.</span>
+    </div>
+    <p class="credits">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Sam Moghadam, Blake Wisz, Ruchindra Gunasekara, Remy Gieling, Sven Daniel, Ellicia, Zoshua Colah, aluminum Zheng ji, Pylyp Sukhenko, Yeh Xintong, Adrian Sulyok, Shawn, and CHUTTERSNAP.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var money = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+    function update() {
+      var p = +$("people").value, h = +$("hours").value, r = +$("rate").value, s = +$("share").value / 100;
+      var hrs = p * h * 52, cost = hrs * r;
+      $("o-people").textContent = p;
+      $("o-hours").textContent = h;
+      $("o-rate").textContent = "$" + r;
+      $("o-share").textContent = Math.round(s * 100) + "%";
+      $("r-cost").textContent = money(cost);
+      $("r-hours").textContent = hrs.toLocaleString("en-US") + " hours a year spent on repetitive work";
+      $("r-save").textContent = money(cost * s);
+      $("r-save-h").textContent = "About " + Math.round(hrs * s).toLocaleString("en-US") + " hours back for your team";
+    }
+    ["people", "hours", "rate", "share"].forEach(function (id) { $(id).addEventListener("input", update); });
+    update();
+  })();
+</script>
+</body>
+</html>
