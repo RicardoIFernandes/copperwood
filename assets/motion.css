@@ -30,8 +30,40 @@
 .twin-ctrl button:hover { background: rgba(255,255,255,.12); }
 .twin-ctrl button[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
 .twin-note { text-align: center; color: rgba(255,255,255,.55); font-size: 15px; margin-top: 16px; min-height: 22px; }
+.twin-more { text-align: center; margin-top: 10px; }
+.twin-more a { color: #E2A56F; font-size: 17px; font-weight: 500; text-decoration: none; }
+.twin-more a:hover { text-decoration: underline; }
 @media (max-width: 1000px) { .twin { grid-template-columns: 1fr; } .twin-side { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); } .kpi .v { font-size: 26px; } }
 @media (max-width: 680px) { .twin-sec { padding: 80px 0 72px; } .twin-side { grid-template-columns: 1fr 1fr; } .kpi.wide { grid-column: 1 / -1; } .twin-stage { border-radius: 20px; } .twin-live { top: 8px; left: 10px; font-size: 10px; padding: 3px 8px; gap: 6px; } .twin-scale { display: none; } .tw-feed { display: none; } }
+
+/* ---------- Digital twins page ---------- */
+.twin-sec.tw-page { padding: 16px 0 88px; }
+.tw-panel { padding: 72px 0; scroll-margin-top: 70px; }
+.tw-panel + .tw-panel { border-top: 1px solid rgba(255,255,255,.08); }
+.tw-num { color: #E2A56F; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+.tw-anim .tw-panel > * { opacity: .12; transform: translateY(48px) scale(.94); filter: blur(6px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
+.tw-anim .tw-panel > .tw-head { transition-delay: 0s; }
+.tw-anim .tw-panel > *:nth-child(2) { transition-delay: .12s; }
+.tw-anim .tw-panel.in > * { opacity: 1; transform: none; filter: none; }
+.tw-dots { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 6px; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.tw-dots.show { opacity: 1; pointer-events: auto; }
+.tw-dots a { display: flex; align-items: center; justify-content: flex-end; gap: 10px; text-decoration: none; color: rgba(255,255,255,.0); font-size: 13px; padding: 4px 0; transition: color .3s; }
+.tw-dots a span { background: rgba(0,0,0,.6); padding: 3px 9px; border-radius: 980px; }
+.tw-dots a i { order: 2; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.3); transition: background .3s, transform .3s; }
+.tw-dots:hover a, .tw-dots a.on { color: rgba(255,255,255,.9); }
+.tw-dots a.on i { background: #E2A56F; transform: scale(1.5); }
+@media (max-width: 1100px) { .tw-dots { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tw-anim .tw-panel > * { opacity: 1; transform: none; filter: none; } }
+.tw-head { text-align: center; max-width: 760px; margin: 0 auto 32px; }
+.tw-head h2 { color: #fff; font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; }
+.tw-head p { color: rgba(255,255,255,.65); font-size: 19px; margin-top: 12px; text-wrap: balance; }
+.tw-fine { text-align: center; color: rgba(255,255,255,.4); font-size: 13px; margin-top: 36px; }
+.tw-steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.tw-steps > div { background: var(--bg-soft); border-radius: 28px; padding: 36px 32px; }
+.tw-steps span { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #000; color: #fff; font-weight: 600; font-size: 15px; }
+.tw-steps h3 { font-size: 24px; letter-spacing: -.02em; margin-top: 18px; }
+.tw-steps p { color: var(--muted, #6e6e73); margin-top: 8px; font-size: 17px; }
+@media (max-width: 860px) { .tw-steps { grid-template-columns: 1fr; } }
 
 /* ---------- Systems cards (home) ---------- */
 .systems { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
