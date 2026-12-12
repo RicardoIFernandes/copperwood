@@ -1,4 +1,4 @@
-import {html,raw,$,$$,api,toast,money,cents,dmy,when,ago,phone,doc,formData,busy,reset} from './lib.js';
+import {html,raw,$,$$,api,toast,money,cents,dmy,when,ago,phone,doc,formData,busy,reset} from './lib.js';import {welcome} from './bemvindo.js';
 const app=$('#app'),dlg=$('#dlg');let me,poll,page=0;
 const I={hoje:'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4',atendimento:'M4 5h16v11H9l-5 4z',clientes:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-7 8-7s7 2 8 7',processos:'M12 4v16M6 20h12M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',prazos:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l4 2',publicacoes:'M4 4h13v16H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4',documentos:'M3 8h4l2-3h6l2 3h4v12H3zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',financeiro:'M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',radar:'M12 12l6-6M12 21a9 9 0 1 1 9-9M12 16a4 4 0 1 1 4-4',config:'M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',sino:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',menu:'M4 7h16M4 12h16M4 17h16'};
 const icon=n=>raw(`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`);
@@ -29,7 +29,7 @@ $('#sw').onclick=()=>auth(s?'login':'signup');submit($('form'),async b=>{await a
 async function boot(){try{me=await api('/me')}catch(e){if(e.status===401)return auth();return toast(e.message,true)}
 app.innerHTML=html`<div class="shell"><nav class="side" aria-label="Principal"><div class="brand"><img src="logo.svg" alt=""><span>${me.office.name}</span></div>${NAV.map(([k,t])=>html`<a href="#/${k}" data-n="${k}">${icon(k)}${t}</a>`)}<div class="foot">${me.user.name}<br><button class="btn g s" id="out" style="color:#cfdae2;padding-left:0">Sair</button></div></nav>
 <div><div class="top"><button class="btn menu" aria-label="Menu">${icon('menu')}</button><div class="find"><input id="q" type="search" placeholder="Buscar cliente, processo ou documento" aria-label="Buscar"><div class="res hide"></div></div><span class="sp"></span><button class="btn c" id="scan" aria-label="Ler documento">${icon('documentos')}<span class="lbl">Ler documento</span></button><button class="btn" id="bell" aria-label="Avisos">${icon('sino')}<span id="bn"></span></button></div><main class="main" id="main"></main></div></div>`;
-$('#out').onclick=async()=>{await api('/logout',{method:'POST'});location.hash='';auth()};
+$('#out').onclick=async()=>{await api('/logout',{method:'POST'});location.hash='';location.reload()};
 $('.menu').onclick=e=>{e.stopPropagation();$('.side').classList.toggle('on')};document.onclick=e=>{if(!e.target.closest('.side')||e.target.closest('a'))$('.side')?.classList.remove('on');if(!e.target.closest('.find'))$('.res')?.classList.add('hide')};
 $('#scan').onclick=()=>scan();$('#bell').onclick=bell;let qt;$('#q').oninput=e=>{clearTimeout(qt);const v=e.target.value;qt=setTimeout(async()=>{const r=$('.res');if(v.trim().length<2)return r.classList.add('hide');const l=await api('/search?q='+encodeURIComponent(v)).catch(()=>[]);r.innerHTML=html`${l.length?l.map(x=>html`<a href="${x.link}"><span class="tag">${x.t}</span> <b>${x.name}</b> <span class="mut sm">${x.sub||''}</span></a>`):empty('Nada encontrado.')}`;r.classList.remove('hide')},220)};
 clearInterval(poll);poll=setInterval(tick,8000);tick();route()}
@@ -190,4 +190,4 @@ $('#add')&&($('#add').onclick=()=>{const d=modal('Incluir pessoa',html`<form cla
 // Impressão: copia a minuta aberta para uma folha solta, para paginar sem o painel em volta.
 addEventListener('beforeprint',()=>{const p=$('dialog[open] .paper');if(!p)return;$$('.sheet').forEach(x=>x.remove());const c=p.cloneNode(true);c.classList.add('sheet');c.removeAttribute('contenteditable');document.body.append(c);document.body.classList.add('printing')});
 addEventListener('afterprint',()=>{$$('.sheet').forEach(x=>x.remove());document.body.classList.remove('printing')});
-boot();
+location.hash.length>1?boot():welcome(boot);

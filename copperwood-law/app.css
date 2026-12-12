@@ -37,3 +37,12 @@ dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:92
 @media(max-width:780px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;width:250px;z-index:50;transform:translateX(-100%);transition:.2s}.side.on{transform:none;box-shadow:0 0 0 100vw rgba(5,28,44,.5)}.menu{display:inline-flex}.top,.main{padding-left:14px;padding-right:14px}.top{gap:8px}.strip{grid-template-columns:1fr 1fr}.strip a:nth-child(3){border-left:0}.strip a:nth-child(n+3){border-top:1px solid var(--line)}.paper{padding:26px}.it{flex-wrap:wrap}.it .x{flex-basis:60%}.btn .lbl{display:none}}
 .sheet{display:none}
 @media print{@page{margin:2.2cm}html,body{height:auto;background:#fff}body.printing>*:not(.sheet){display:none!important}body.printing .sheet{display:block;padding:0}.paper mark{background:none}}
+.wel{min-height:100%;background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:28px clamp(20px,5vw,72px)}
+.wel header{display:flex;align-items:center;gap:12px;font-size:17px}.wel header img{width:38px;border-radius:9px;border:1px solid #23465c}.wel header span{margin-left:auto;font-size:13px;color:#b9c8d2;border:1px solid #2c5068;border-radius:7px;padding:3px 10px}
+.wel main{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;max-width:1240px;width:100%;margin:0 auto;padding:44px 0}
+.wel h1{font-size:clamp(36px,5vw,62px);line-height:1.05;letter-spacing:-.03em;max-width:13ch;text-wrap:balance}.wel .lead{all:unset;display:block;font-size:18px;line-height:1.55;color:#cfdae2;max-width:48ch;margin:22px 0 30px}
+.wel .go{font-size:17px;padding:13px 26px;min-height:52px}.wel .alt{margin-top:20px;color:#b9c8d2}.wel .alt a{color:#fff;text-underline-offset:3px}
+.wel ol{list-style:none;margin:0;padding:0;display:grid;gap:26px}.wel h2{font-size:15px;color:#e0a574;margin-bottom:9px}.wel .m{color:var(--ink);margin-bottom:6px;width:fit-content}.wel .m.bot{margin-left:auto}
+.wel .pz{background:#fff;color:var(--ink);border-radius:12px;padding:13px 15px;display:flex;gap:13px;align-items:center}.wel .pz .tag{margin-left:auto}.wel .pz span:not(.tag){color:var(--muted);font-size:13.5px}
+.wel footer{color:#b9c8d2;font-size:13.5px}
+@media(max-width:860px){.wel main{grid-template-columns:minmax(0,1fr);padding:38px 0;align-items:start}.wel .go{width:100%}}
