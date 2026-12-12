@@ -1,11 +1,12 @@
 import {html,raw,$,$$,api,toast,money,cents,dmy,when,ago,phone,doc,formData,busy,pic,ava,age,kg,longDay,safeName,reset} from './lib.js';import {welcome} from './bemvindo.js';
+import {draggable,dragging} from './arrastar.js';
 const app=$('#app'),dlg=$('#dlg');let me,poll,live,page=0;
 
-const I={hoje:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',pets:'M4.200 11.500a1.600 2 0 1 0 3.200 0a1.600 2 0 1 0-3.200 0M8 6.500a1.600 2.200 0 1 0 3.200 0a1.600 2.200 0 1 0-3.200 0M12.800 6.500a1.600 2.200 0 1 0 3.200 0a1.600 2.200 0 1 0-3.200 0M16.600 11.500a1.600 2 0 1 0 3.200 0a1.600 2 0 1 0-3.200 0M12 12.500c-2.400 0-4.600 2.600-4.600 4.700 0 1.500 1.100 2.300 2.300 2.300.9 0 1.500-.4 2.300-.4s1.400.4 2.300.4c1.200 0 2.300-.8 2.300-2.300 0-2.100-2.200-4.700-4.600-4.700z',
+const I={quadro:'M4 4h4.500v16H4zM10 4h4.500v10H10zM16 4h4.500v13H16z',hoje:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',pets:'M4.200 11.500a1.600 2 0 1 0 3.200 0a1.600 2 0 1 0-3.200 0M8 6.500a1.600 2.200 0 1 0 3.200 0a1.600 2.200 0 1 0-3.200 0M12.800 6.500a1.600 2.200 0 1 0 3.200 0a1.600 2.200 0 1 0-3.200 0M16.600 11.500a1.600 2 0 1 0 3.200 0a1.600 2 0 1 0-3.200 0M12 12.500c-2.400 0-4.600 2.600-4.600 4.700 0 1.500 1.100 2.300 2.300 2.300.9 0 1.500-.4 2.300-.4s1.400.4 2.300.4c1.200 0 2.300-.8 2.300-2.300 0-2.100-2.200-4.700-4.600-4.700z',
 tutores:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-7 8-7s7 2 8 7',conversas:'M4 5h16v11H9l-5 4z',volta:'M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500',documentos:'M3 8h4l2-3h6l2 3h4v12H3zM12 17a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',financeiro:'M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
 config:'M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',sino:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',menu:'M4 7h16M4 12h16M4 17h16'};
 const icon=n=>raw(`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`);
-const NAV=[['hoje','Hoje'],['agenda','Agenda'],['pets','Pets'],['tutores','Tutores'],['conversas','Conversas'],['volta','Chamar de volta'],['documentos','Documentos'],['financeiro','Financeiro'],['config','Configurações']];
+const NAV=[['hoje','Hoje'],['quadro','Quadro'],['agenda','Agenda'],['pets','Pets'],['tutores','Tutores'],['conversas','Conversas'],['volta','Chamar de volta'],['documentos','Documentos'],['financeiro','Financeiro'],['config','Configurações']];
 const ST={pedido:['Pedido','a'],marcado:['Marcado',''],confirmado:['Confirmado','v'],espera:['Na espera','a'],atendendo:['Em atendimento','v'],pronto:['Pronto','v'],finalizado:['Finalizado',''],faltou:['Não veio','r'],cancelado:['Cancelado','']};
 const WEEK=['segunda','terça','quarta','quinta','sexta','sábado','domingo'],UFS='AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
 const DOSE={vacina:'Vacina',vermifugo:'Vermífugo',antipulgas:'Antipulgas',remedio:'Remédio contínuo'};
@@ -64,17 +65,19 @@ addEventListener('hashchange',()=>{if(dlg.open)dlg.close();const a=lastHash.spli
 // ---------- hoje: o fluxo da clínica
 const NEXT={marcado:['espera','Chegou'],confirmado:['espera','Chegou'],espera:['atendendo','Atender'],atendendo:['pronto','Pronto'],pronto:['finalizado','Entregar']};
 const LANES=[['Vão chegar',['marcado','confirmado'],'Ninguém mais por hoje.'],['Na espera',['espera'],'Sala de espera vazia.'],['Em atendimento',['atendendo'],'Nenhum atendimento agora.'],['Prontos para buscar',['pronto'],'Ninguém esperando o tutor.']];
-const clock=v=>v.status==='espera'?`esperando há ${span(since(v.arrived_at))}`:v.status==='atendendo'?`há ${span(since(v.started_at))}`:v.status==='pronto'?`pronto há ${span(since(v.ready_at))}`:v.time;
-const pcard=v=>html`<article class="pc" data-v="${v.id}"><div class="row">${ava(v.photo_id,v.pet)}<div style="min-width:0"><div class="n">${v.pet||v.client}</div><div class="sm mut">${kindName(v.kind)}, ${clock(v)}</div></div></div>
-  ${v.reason?html`<p class="why">${v.reason}</p>`:''}${v.allergies||v.status==='confirmado'||v.kind==='domiciliar'?html`<div class="row" style="margin-top:8px;gap:6px">${v.allergies?html`<span class="tag r">Alergia: ${v.allergies}</span>`:''}${v.status==='confirmado'?tag('confirmado'):''}${v.kind==='domiciliar'?html`<span class="tag">Na casa do tutor</span>`:''}</div>`:''}
-  <div class="a">${v.status==='pronto'&&(v.client_id||v.contact_id)?html`<button class="btn s" data-warn="${v.id}">Avisar tutor</button>`:''}<button class="btn s ${v.status==='espera'?'p':''}" data-go="${v.id}">${v.kind==='domiciliar'&&['marcado','confirmado'].includes(v.status)?'Cheguei lá':NEXT[v.status][1]}</button></div></article>`;
+const COLS=[['Pedidos',['pedido'],'Nenhum pedido novo.','kp'],...LANES.map((l,i)=>[...l,'k'+i]),['Foram para casa',['finalizado','faltou'],'Arraste aqui quem já foi.','kf']];
+const board=(cols,l,q)=>html`<div class="flow ${q?'q':''}">${cols.map(([n,s,none,k],i)=>{const x=l.filter(v=>s.includes(v.status));return html`<section class="lane ${k||'k'+i}" data-col="${s[0]}"><h2>${n}<span>${x.length||''}</span></h2>${x.length?x.map(v=>pcard(v,q)):html`<p class="none">${none}</p>`}</section>`})}</div>`;
+const clock=v=>v.status==='espera'?`esperando há ${span(since(v.arrived_at))}`:v.status==='atendendo'?`há ${span(since(v.started_at))}`:v.status==='pronto'?`pronto há ${span(since(v.ready_at))}`:v.status==='finalizado'?(v.ended_at?'saiu '+new Date(v.ended_at*1000).toTimeString().slice(0,5):v.time):v.status==='faltou'?'não veio':v.status==='pedido'&&v.date!==me.today?`${dmy(v.date).slice(0,5)} às ${v.time}`:v.time;
+const pcard=(v,q)=>html`<article class="pc" data-v="${v.id}" tabindex="0" aria-label="${v.pet||v.client||'Visita'}, ${ST[v.status][0]}"><div class="row">${ava(v.photo_id,v.pet)}<div style="min-width:0"><div class="n">${v.pet||v.client}</div><div class="sm mut">${kindName(v.kind)}, ${clock(v)}</div></div></div>
+  ${v.reason?html`<p class="why">${v.reason}</p>`:''}${q&&v.user?html`<p class="sm mut" style="margin-top:5px">Com ${safeName(v.user)}</p>`:''}${v.allergies||v.status==='confirmado'||v.kind==='domiciliar'?html`<div class="row" style="margin-top:8px;gap:6px">${v.allergies?html`<span class="tag r">Alergia: ${v.allergies}</span>`:''}${v.status==='confirmado'?tag('confirmado'):''}${v.kind==='domiciliar'?html`<span class="tag">Na casa do tutor</span>`:''}</div>`:''}
+  ${v.status==='pedido'?html`<div class="a"><button class="btn s p" data-ok="${v.id}">Confirmar</button></div>`:NEXT[v.status]?html`<div class="a">${v.status==='pronto'&&(v.client_id||v.contact_id)?html`<button class="btn s" data-warn="${v.id}">Avisar tutor</button>`:''}<button class="btn s ${v.status==='espera'?'p':''}" data-go="${v.id}">${v.kind==='domiciliar'&&['marcado','confirmado'].includes(v.status)?'Cheguei lá':NEXT[v.status][1]}</button></div>`:''}</article>`;
 
 V.hoje=async()=>{const t=await api('/today'),h=new Date().getHours(),o=me.office,done=t.visits.filter(v=>v.status==='finalizado'),gone=t.visits.filter(v=>v.status==='faltou'),r=t.result;
   const steps=[[t.pets,'Cadastre o primeiro pet','#/pets'],[me.user.crmv,'Informe seu CRMV para os documentos','#/config'],[o.phone,'Cadastre o telefone da clínica','#/config'],[o.pix_key,'Cadastre a chave Pix para cobrar','#/config']].filter(x=>!x[0]);
   return{h:html`<div class="head"><div><h1>${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}, ${safeName(me.user.name)}</h1><p class="mut">${longDay(me.today)}${t.visits.length?`, ${t.visits.length} visita${t.visits.length>1?'s':''} hoje`:''}</p></div><span class="sp"></span><button class="btn" id="walk">Chegou sem hora</button><button class="btn p" id="new">Marcar visita</button></div>
   ${o.demo?html`<div class="note a" id="demo">Pessoas e pets fictícios. O que você digitar fica só no seu navegador. <a href="portal/" target="_blank">Ver o portal do tutor</a> <button class="btn s" id="zero" style="margin-left:8px">Recomeçar</button></div>`:''}
   ${t.talks.filter(c=>c.urgency==='alta').map(c=>html`<div class="note r row"><b>Possível emergência: ${c.name||phone(c.phone)}</b><span class="sp" style="min-width:200px">${c.wants||''}</span><a class="btn s d" href="#/conversas/${c.id}">Abrir conversa</a></div>`)}
-  <div class="flow">${LANES.map(([n,s,none],i)=>{const l=t.visits.filter(v=>s.includes(v.status));return html`<section class="lane k${i}"><h2>${n}<span>${l.length||''}</span></h2>${l.length?l.map(pcard):html`<p class="none">${none}</p>`}</section>`})}</div>
+  ${board(LANES,t.visits)}
   ${done.length||gone.length?html`<p class="mut" style="margin:-6px 4px 22px">Já foram: ${done.concat(gone).map((v,i)=>html`${i?', ':''}<a href="#/agenda/${v.date}/${v.id}">${v.pet||v.client}</a>${v.status==='faltou'?' (não veio)':''}`)}.</p>`:''}
   <div class="cols"><div>
   ${t.asks.length?html`<section class="card"><h2>Pedidos de horário</h2>${t.asks.map(v=>html`<div class="it w">${ava(v.photo_id,v.pet)}<div class="x"><b>${v.pet||v.client||phone(v.phone)}</b><div class="sm mut">${kindName(v.kind)}, ${longDay(v.date)} às ${v.time}${v.reason?html`. ${v.reason}`:''}</div></div><button class="btn s" data-v="${v.id}">Mudar</button><button class="btn s p" data-ok="${v.id}">Confirmar</button></div>`)}</section>`:''}
@@ -84,11 +87,30 @@ V.hoje=async()=>{const t=await api('/today'),h=new Date().getHours(),o=me.office
   <section class="card"><h2>No mês</h2><div class="it"><div class="x">Recebido</div><b>${money(t.month)}</b></div><div class="it"><div class="x"><a href="#/financeiro">Vencido ou vencendo hoje</a></div><b>${money(t.due)}</b></div>${t.docs?html`<div class="it"><div class="x"><a href="#/documentos">Documentos para conferir</a></div><b>${t.docs}</b></div>`:''}</section></div></div>`,
   go(m){const by=i=>t.visits.concat(t.asks).find(v=>v.id==i);
     $('#zero').onclick=reset;$('#new').onclick=()=>visitForm({});$('#walk').onclick=()=>visitForm({walkin:1});backGo(m,t.back);
+    boardGo(m,by)}}};
+
+// O que os cartões fazem, em Hoje e no Quadro.
+const moved=r=>toast(r.sent?.startsWith('não')?'Marcado, mas o aviso não saiu':r.sent?'Marcado e tutor avisado':'Atualizado');
+function boardGo(m,by){
     on('[data-v]','click',(e,a)=>{if(e.target.closest('button')&&!a.matches('button'))return;visitCard(a.dataset.v,by(a.dataset.v).date)},m);
     on('[data-go]','click',(e,b)=>busy(b,async()=>{const v=by(b.dataset.go),n=NEXT[v.status][0];await patch('/visits/'+v.id,{status:n});if(n==='finalizado')return closing(v);route()}),m);
     on('[data-ok]','click',(e,b)=>busy(b,async()=>{const r=await patch('/visits/'+b.dataset.ok,{status:'marcado'});toast(r.sent?.startsWith('não')?'Marcado, mas o aviso não saiu':r.sent?'Marcado e tutor avisado':'Marcado');route()}),m);
-    on('[data-warn]','click',(e,b)=>{const v=by(b.dataset.warn);write(v.client||v.pet,`Oi${v.client?', '+v.client.split(' ')[0]:''}! ${v.pet} já está ${'pronto(a)'} e esperando por você aqui na ${o.name}.`,{client_id:v.client_id,contact_id:v.client_id?null:v.contact_id})},m);
-    live=setInterval(()=>{if(!dlg.open&&!document.hidden)route()},30000)}}};
+    on('[data-warn]','click',(e,b)=>{const v=by(b.dataset.warn);write(v.client||v.pet,`Oi${v.client?', '+v.client.split(' ')[0]:''}! ${v.pet} já está ${'pronto(a)'} e esperando por você aqui na ${me.office.name}.`,{client_id:v.client_id,contact_id:v.client_id?null:v.contact_id})},m);
+    const flow=$('.flow',m);draggable(flow,flow,async(id,st,el,to)=>{const v=by(id);
+      if(st==='pedido')return toast('Este horário já foi confirmado. Para desfazer, abra o cartão.',true);
+      if(v.date>me.today&&st!=='marcado')return toast(`Essa visita é ${longDay(v.date)}. Confirme agora e mova no dia.`,true);
+      $('.none',to)?.remove();to.append(el);try{const r=await patch('/visits/'+id,{status:st});if(st==='finalizado')return closing(v);moved(r)}catch(e){toast(e.message,true)}route()});
+    live=setInterval(()=>{if(!dlg.open&&!document.hidden&&!dragging)route()},30000)}
+
+// ---------- quadro
+let who='';
+V.quadro=async day=>{day=/^\d{4}-\d\d-\d\d$/.test(day||'')?day:me.today;const now=day===me.today,[vs,t]=await Promise.all([api(`/visits?start=${day}&end=${day}`),now?api('/today'):{asks:[]}]);
+  const all=vs.filter(v=>v.status!=='cancelado'&&!(now&&v.status==='pedido')).concat(t.asks),vets=me.team.filter(x=>all.some(v=>v.user_id===x.id));if(who&&!vets.some(x=>x.id==who))who='';
+  const l=who?all.filter(v=>v.user_id==who||v.status==='pedido'&&!v.user_id):all;
+  return{h:html`<div class="head"><h1>Quadro</h1><div class="row"><a class="btn s" href="#/quadro/${addDays(day,-1)}" aria-label="Dia anterior">‹</a><a class="btn s" href="#/quadro">Hoje</a><a class="btn s" href="#/quadro/${addDays(day,1)}" aria-label="Próximo dia">›</a><span class="mut">${longDay(day)}</span></div><span class="sp"></span>${vets.length>1?html`<select id="who" aria-label="Com quem" style="width:auto"><option value="">Todos da equipe</option>${opts(vets.map(x=>[x.id,x.name]),who)}</select>`:''}<button class="btn" id="walk">Chegou sem hora</button><button class="btn p" id="new">Marcar visita</button></div>
+  ${board(COLS,l,1)}<p class="sm mut" style="margin-top:12px">Arraste o cartão para mudar de etapa. No celular, segure e arraste. Toque para ver a visita.</p>`,
+  go(m){const w=$('#who');if(w)w.onchange=()=>{who=w.value;route()};$('#new').onclick=()=>visitForm({date:day<me.today?me.today:day});$('#walk').onclick=()=>visitForm({walkin:1});const f=$('.flow',m);f.scrollLeft=qx;f.onscroll=()=>qx=f.scrollLeft;boardGo(m,i=>all.find(v=>v.id==i))}}};
+let qx=0;
 
 // Ao entregar o pet: o que costuma ficar para trás é registrar e cobrar.
 function closing(v){route();const d=modal(`${v.pet||v.client} foi para casa`,html`<p>Quer fechar mais alguma coisa desta visita?</p><div class="df" style="justify-content:flex-start">${v.pet_id?html`<button class="btn p" id="r">Registrar no prontuário</button>`:''}${v.client_id?html`<button class="btn" id="c">Cobrar</button>`:''}<button class="btn" id="n">Marcar retorno</button></div>`);
