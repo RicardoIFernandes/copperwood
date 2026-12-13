@@ -162,6 +162,10 @@ on('POST',/^\/portal\/events\/(\d+)$/,(b,eid)=>{const e=P().events.find(e=>e.id=
 on('POST',/^\/portal\/makeups\/(\d+)$/,(b,mid)=>{const to=(R[`/portal/makeups/${mid}/options`]||[]).find(x=>x.id==b.lesson_id)||fail('That class just filled up.',409);
   for(const k of P().students)for(const m of k.makeups)if(m.id===mid)Object.assign(m,{status:'booked',to_date:to.date,to_time:to.time});return to});
 on('POST',/^\/portal\/documents$/,()=>fail(NA));
+// schedule builder: the demo shows a plan already built; the search itself runs on the server
+const PLAN='The demo shows a schedule already built. In the full version you change the plan and the builder runs again in about two seconds.';
+on('POST',/^\/plans\/(\d+)\/solve$/,(b,pid)=>R['/plans/'+pid]||fail('Not found.',404));
+on('PATCH',/^\/plans\/(\d+)$/,()=>fail(PLAN));on('POST',/^\/plans(?:\/(\d+)\/apply)?$/,()=>fail(PLAN));on('DELETE',/^\/plans\/(\d+)$/,()=>fail(PLAN));
 on('POST',/^\/public\/[\w-]+\/trial$/,b=>{if(!b.name||!b.student||dig(b.phone).length<10)fail("Enter your name, the student's first name and a 10-digit phone number.");
   let x;for(const k in R)if(k.includes('/trials?'))x??=R[k].find(l=>l.id==b.lesson_id);x||fail('That class just filled up. Please pick another time.',409);return {ok:true,lesson:x}});
 on('POST',/^\/public\/[\w-]+\/events\/(\d+)$/,b=>{if(!b.name||dig(b.phone).length<10)fail('Enter your name and a 10-digit phone number.');return {ok:true,status:'going'}});

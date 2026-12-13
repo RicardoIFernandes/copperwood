@@ -33,6 +33,11 @@ export const enr=s=>html`<span class="tag ${ENR[s]?.[1]||''}">${ENR[s]?.[0]||s}<
 export const dot=c=>html`<i class="dot" style="background:${c||'#8aa09b'}"></i>`;
 export const age=n=>n==null?'':n>=18?'adult':`${n} yrs`;
 export const branchName=id=>me.branches.find(b=>b.id==id)?.name||'';
+// hours per weekday {"0":["15:00","19:00"]}: rows with a checkbox and two times; readHours turns them back into the object
+export const hoursRows=(h,def=['15:00','19:00'])=>{h=h||{};return html`<div class="hrs">${WEEK.map((w,i)=>html`<div class="row hd" style="margin-bottom:8px;flex-wrap:nowrap"><label class="chk" style="width:118px"><input type="checkbox" ${h[i]?raw('checked'):''}>${w}</label><input type="time" step="900" value="${h[i]?.[0]||def[0]}" aria-label="${w}, from"><input type="time" step="900" value="${h[i]?.[1]||def[1]}" aria-label="${w}, until"></div>`)}</div>`};
+export const readHours=root=>{const o={};$$('.hd',root).forEach((r,i)=>{const [c,a,z]=$$('input',r);if(c.checked)o[i]=[a.value,z.value]});return o};
+export const hoursText=h=>h&&Object.keys(h).length?Object.entries(h).sort().map(([d,[a,z]])=>`${WEEK[d].slice(0,3)} ${clockShort(a)}–${clockShort(z)}`).join(', '):'Any time';
+const clockShort=t=>{let [h,m]=t.split(':').map(Number);const p=h<12?'am':'pm';h=h%12||12;return m?`${h}:${String(m).padStart(2,0)}${p}`:`${h}${p}`};
 export const teacherName=id=>me.team.find(t=>t.id==id)?.name||'';
 
 // the branch picked in the top bar (0 = every branch the person works at)
@@ -70,7 +75,7 @@ async function bell(){const n=await api('/notifications');const d=modal('Notices
   on('[data-id]','click',(e,a)=>{api('/notifications/read',{body:{id:+a.dataset.id}}).then(tick);d.close()},d);$('#all',d).onclick=async()=>{await api('/notifications/read',{body:{}});d.close();tick()}}
 
 export const V={};
-const PARENT={lessons:'schedule'};
+const PARENT={lessons:'schedule',plan:'schedule'};
 export async function route(){if(!me)return;clearInterval(live.t);const [,v='today',id,sub]=location.hash.split('/');const k=V[v]?v:'today',mine=++page,nav=PARENT[k]||k;
   $$('.side a').forEach(a=>{a.classList.toggle('on',a.dataset.n===nav);a.dataset.n===nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   try{const f=await V[k](id?decodeURIComponent(id):undefined,sub);if(mine!==page)return;$('#main').innerHTML=f.h;f.go?.($('#main'))}catch(e){if(e.status===401)return auth();console.error(e);if(mine===page)$('#main').innerHTML=html`<div class="note r">${e.message}</div>`}}
