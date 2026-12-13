@@ -1,0 +1,14 @@
+import {$,$$} from './lib.js';
+// Drag cards between columns, with a mouse or a finger. On touch you hold a moment first, so it does not fight with scrolling.
+export let dragging=false;
+export function draggable(root,box,drop){let s=null;
+  const lane=(x,y)=>document.elementFromPoint(x,y)?.closest('[data-col]')||$$('[data-col]',root).find(c=>{const r=c.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top-30&&y<=r.bottom+260})||null,paint=l=>$$('[data-col]',root).forEach(c=>c.classList.toggle('to',c===l&&l!==s?.from));
+  const move=()=>{s.ghost.style.transform=`translate(${s.x-s.dx}px,${s.y-s.dy}px) rotate(2deg)`;s.to=lane(s.x,s.y);paint(s.to)};
+  const start=()=>{const r=s.el.getBoundingClientRect();dragging=true;s.on=true;s.dx=s.x0-r.left;s.dy=s.y0-r.top;s.ghost=s.el.cloneNode(true);s.ghost.classList.add('ghost');s.ghost.style.width=r.width+'px';document.body.append(s.ghost);s.el.classList.add('held');document.body.classList.add('grab');navigator.vibrate?.(12);
+    s.roll=setInterval(()=>{const b=box.getBoundingClientRect(),d=s.x<b.left+50?-11:s.x>b.right-50?11:0;if(d)box.scrollLeft+=d;const v=s.y<60?-10:s.y>innerHeight-60?10:0;if(v)scrollBy(0,v);if(d||v)move()},16);move()};
+  const end=ok=>{if(!s)return;const o=s;clearTimeout(o.wait);clearInterval(o.roll);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',no);removeEventListener('keydown',esc);
+    if(o.on){o.ghost.remove();o.el.classList.remove('held');document.body.classList.remove('grab');dragging=false;paint(null);const stop=e=>{e.stopPropagation();e.preventDefault()};addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stop,true),60);if(ok&&o.to&&o.to!==o.from)drop(o.el.dataset.v,o.to.dataset.col,o.el,o.to)}s=null};
+  const mv=e=>{if(e.pointerId!==s.id)return;s.x=e.clientX;s.y=e.clientY;const far=Math.hypot(s.x-s.x0,s.y-s.y0);if(s.on)return move();if(s.touch){if(far>9)end(false)}else if(far>6)start()},up=e=>e.pointerId===s?.id&&end(true),no=()=>end(false),esc=e=>e.key==='Escape'&&end(false);
+  $$('.pc',root).forEach(el=>{el.addEventListener('pointerdown',e=>{if(s||e.button||e.target.closest('button,a'))return;s={el,id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse',from:el.closest('[data-col]')};if(s.touch)s.wait=setTimeout(start,260);addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',no);addEventListener('keydown',esc)});
+    el.addEventListener('touchmove',e=>{if(s?.on)e.preventDefault()},{passive:false});el.addEventListener('contextmenu',e=>{if(s?.touch)e.preventDefault()});el.addEventListener('dragstart',e=>e.preventDefault());
+    el.addEventListener('keydown',e=>{if(e.target===el&&e.key==='Enter')el.click()})})}
