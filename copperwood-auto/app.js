@@ -4,11 +4,11 @@ import {map as carMap,bind as carBind,legend,KIND,COLOR} from './carro.js';
 const app=$('#app'),dlg=$('#dlg');let me,poll,live,page=0;
 
 const I={estoque:'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',quadro:'M4 4h4.500v16H4zM10 4h4.500v10H10zM16 4h4.500v13H16z',hoje:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
-carros:'M5 16V12l2-5h10l2 5v4M3 16h18v3H3zM7.500 19.500v1M16.500 19.500v1M6 12h12M7.500 14.500h1M15.500 14.500h1',clientes:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-7 8-7s7 2 8 7',conversas:'M4 5h16v11H9l-5 4z',volta:'M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500',
+carros:'M5 16V12l2-5h10l2 5v4M3 16h18v3H3zM7.500 19.500v1M16.500 19.500v1M6 12h12M7.500 14.500h1M15.500 14.500h1',clientes:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-7 8-7s7 2 8 7',conversas:'M4 5h16v11H9l-5 4z',volta:'M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500',leads:'M12 3l2.200 5.600 5.800.700-4.400 3.900 1.300 5.800L12 16l-4.900 3 1.300-5.800L4 9.300l5.800-.700z',
 documentos:'M3 8h4l2-3h6l2 3h4v12H3zM12 17a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',financeiro:'M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',config:'M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
 sino:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',menu:'M4 7h16M4 12h16M4 17h16'};
 const icon=n=>raw(`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`);
-const NAV=[['hoje','Hoje'],['quadro','Quadro'],['agenda','Agenda'],['carros','Carros'],['clientes','Clientes'],['conversas','Conversas'],['volta','Chamar de volta'],['estoque','Peças'],['documentos','Documentos'],['financeiro','Financeiro'],['config','Configurações']];
+const NAV=[['hoje','Hoje'],['quadro','Quadro'],['agenda','Agenda'],['carros','Carros'],['clientes','Clientes'],['conversas','Conversas'],['volta','Chamar de volta'],['leads','Special Leads'],['estoque','Peças'],['documentos','Documentos'],['financeiro','Financeiro'],['config','Configurações']];
 const ST={pedido:['Pedido','a'],marcado:['Marcado',''],confirmado:['Confirmado','v'],espera:['Triagem','a'],orcamento:['Aguardando cliente','a'],peca:['Aguardando peça','a'],atendendo:['Em serviço','v'],pronto:['Pronto','v'],finalizado:['Entregue',''],faltou:['Não veio','r'],cancelado:['Cancelado','']};
 const WEEK=['segunda','terça','quarta','quinta','sexta','sábado','domingo'],UFS='AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
 const FUEL=['Vazio','1/4','1/2','3/4','Cheio'],OPEN=['espera','orcamento','peca','atendendo','pronto'];
@@ -128,6 +128,30 @@ V.volta=async()=>{const r=await api('/back'),x=r.result,g={};r.items.forEach((i,
   return{h:html`<div class="head"><h1>Chamar de volta</h1></div>${x.sent?html`<p class="score">Em 90 dias, <b>${x.back} de ${x.sent}</b> carros convidados voltaram${x.cents?html` e renderam <b>${money(x.cents)}</b>`:''}.</p>`:''}
   ${r.items.length?Object.entries(g).map(([k,l])=>html`<section class="card"><h2>${k}</h2>${l.map(([i,n])=>backRow(i,n))}</section>`):html`<section class="card">${empty('Ninguém para chamar agora.')}</section>`}
   <p class="sm mut" style="margin-top:16px;max-width:72ch">A lista vem das manutenções (por data e pela quilometragem estimada com a média de uso de cada carro), do que o cliente deixou para depois no orçamento, dos retornos combinados e dos horários perdidos. Carro com horário marcado ou na oficina, carro vendido e cliente que desligou lembretes não aparecem. Cada carro recebe no máximo um convite a cada 14 dias.</p>`,go:m=>backGo(m,r.items)}};
+
+// ---------- special leads
+const LL={alta:['Prioridade alta','r'],media:['Prioridade média','a'],baixa:['Pode esperar','']};
+const lTag=x=>html`<span class="tag ${LL[x.level][1]}">${LL[x.level][0]}</span>`;
+V.leads=async()=>{const r=await api('/leads'),pot=r.base.reduce((s,c)=>s+c.value_cents,0),ppl=r.base.reduce((s,c)=>s+c.people.length,0);
+  return{h:html`<div class="head"><div><h1>Special Leads</h1><p class="mut">${r.intro}</p></div></div>
+  ${ppl?html`<p class="score"><b>${ppl} ${ppl>1?'clientes':'cliente'}</b> para chamar em ${r.base.length} ${r.base.length>1?'campanhas':'campanha'}${pot?html`, com potencial de cerca de <b>${money(pot)}</b>`:''}.</p>`:''}
+  <h2 class="lh">Na sua base agora</h2>
+  ${r.base.length?r.base.map((c,i)=>html`<section class="card lead"><div class="lt"><h3>${c.title}</h3>${lTag(c)}</div><p class="sm mut">${c.why}</p>
+    <p class="sm lv">${c.people.length} ${c.people.length>1?'pessoas':'pessoa'}${c.value_cents?html` · potencial de cerca de <b>${money(c.value_cents)}</b>`:''}</p>
+    <details><summary>Ver quem chamar</summary>${c.people.map((p,j)=>html`<div class="it w"><div class="x"><a href="${p.link}">${p.label}</a>${p.label!==p.client?html` <span class="mut sm">de ${p.client}</span>`:''}<div class="sm mut">${p.detail}</div></div><button class="btn s g" data-pskip="${i}:${j}">Pular</button><button class="btn s" data-psend="${i}:${j}">Mandar mensagem</button></div>`)}</details>
+    <div class="df"><button class="btn s g" data-mark="${c.key}" data-st="depois">Agora não</button><button class="btn s" data-mark="${c.key}" data-st="feito">Já fiz</button></div></section>`):html`<section class="card">${empty('Nenhuma campanha na sua base agora. Volte amanhã.')}</section>`}
+  <h2 class="lh">Novos negócios para crescer</h2>
+  <div class="ideas">${r.ideas.map((x,i)=>html`<section class="card lead"><div class="lt"><h3>${x.title}</h3>${lTag(x)}</div><p class="sm">${x.why}</p>
+    <p class="sm"><b>Primeiro passo.</b> ${x.step}</p><blockquote class="scr">${x.script}</blockquote>${x.ticket?html`<p class="sm mut">${x.ticket}</p>`:''}
+    <div class="df"><button class="btn s g" data-mark="${x.key}" data-st="depois">Agora não</button><button class="btn s g" data-copy="${i}">Copiar mensagem</button><button class="btn s" data-mark="${x.key}" data-st="feito">Já fiz</button></div></section>`)}</div>
+  <h2 class="lh">Próximos 90 dias</h2>
+  <section class="card">${r.season.length?r.season.map(x=>html`<div class="it"><span class="cal"><b>${x.date.slice(8)}</b>${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+x.date.slice(5,7)-1]}</span><div class="x"><b>${x.title}</b>${x.now?html` <span class="tag v">agora</span>`:''}<div class="sm mut">${x.tip}</div></div></div>`):empty('Nada marcado.')}</section>
+  ${r.warn?html`<section class="card" style="margin-top:18px"><h2>${r.warn.title}</h2><p class="sm mut">${r.warn.text}</p></section>`:''}<p class="sm mut" style="margin-top:16px;max-width:72ch">${r.note}</p>`,
+  go(m){const P=k=>{const [i,j]=k.split(':');return[r.base[i],r.base[i].people[j]]};
+    on('[data-psend]','click',(e,b)=>{const [c,p]=P(b.dataset.psend);write(p.client,p.message,null,async t=>{const x=await api('/message',{body:{client_id:p.client_id,text:t}});await api('/leads/mark',{body:{key:`${c.key}:${p.client_id}`,status:'pessoa'}});return x})},m);
+    on('[data-pskip]','click',(e,b)=>busy(b,async()=>{const [c,p]=P(b.dataset.pskip);await api('/leads/mark',{body:{key:`${c.key}:${p.client_id}`,status:'pessoa'}});route()}),m);
+    on('[data-mark]','click',(e,b)=>busy(b,async()=>{await api('/leads/mark',{body:{key:b.dataset.mark,status:b.dataset.st}});toast(b.dataset.st==='feito'?'Marcado como feito':'Volta a aparecer em 30 dias');route()}),m);
+    on('[data-copy]','click',(e,b)=>{navigator.clipboard?.writeText(r.ideas[b.dataset.copy].script).then(()=>toast('Mensagem copiada'),()=>toast('Não deu para copiar',true))},m)}}};
 
 // ---------- agenda
 const monday=s=>{const d=new Date(s+'T12:00');return addDays(s,-((d.getDay()+6)%7))};
