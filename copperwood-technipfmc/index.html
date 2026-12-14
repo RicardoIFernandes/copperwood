@@ -22,6 +22,7 @@
     <nav class="tabs" id="tabs">
       <a href="#linha" data-tab="linha">Linha do tempo</a>
       <a href="#numeros" data-tab="numeros">Números</a>
+      <a href="#alta" data-tab="alta">Por que a ação subiu</a>
       <a href="#estudo" data-tab="estudo">Estudo aprofundado</a>
       <a href="#ajudar" data-tab="ajudar">Como ajudar a empresa</a>
       <a href="#fontes" data-tab="fontes">Fontes e pipeline</a>
@@ -84,6 +85,64 @@
     <tr><td>Pedidos Subsea nos próximos 5 trimestres</td><td colspan="2">pelo menos US$14,5 bi</td></tr>
   </table></div>
   <p class="src">Fonte: <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145926000050/technipfmc2026930-8kerex.htm" target="_blank" rel="noopener">release do 3º trimestre de 2026 (8-K, SEC)</a>. O guidance completo de 2027 deve vir com o resultado do 4T26, em fevereiro de 2027.</p>
+</section>
+
+<!-- ============================================================ POR QUE SUBIU -->
+<section id="alta" class="tab prose wideprose" hidden>
+  <p class="asof">Escrito em 13/12/2026. Preços de fechamento do Yahoo Finance; antes de fev/2021 eles vêm ajustados pela separação da Technip Energies, então são menores do que os da época. EBITDA ajustado, pedidos e carteira vêm dos releases de resultado anual (links no fim).</p>
+
+  <h2>A ação foi de US$5,92 para US$58 em cinco anos</h2>
+  <div class="kpis" id="altaKpis"></div>
+  <p>No fim de 2021 a TechnipFMC valia ~US$2,7 bi na bolsa. Hoje vale ~US$22,5 bi. A ação chegou a <b>US$80</b> em setembro de 2026 e voltou para perto de US$58. A pergunta é: <b>de onde veio essa multiplicação por ~10?</b> Dá para fazer a conta.</p>
+
+  <h2>A conta: quatro motores</h2>
+  <p>O preço de uma ação = (valor da empresa − dívida líquida) ÷ número de ações. E o valor da empresa = lucro operacional (EBITDA) × o múltiplo que o mercado aceita pagar. A alta de ~10× se divide assim:</p>
+  <div class="card"><div class="chart short" id="cDecomp"></div><div id="decompLegend" class="legend wrapl"></div></div>
+  <div class="tablewrap"><table class="guide" id="decompTable"></table></div>
+  <p class="note">Conta simplificada: não inclui arrendamentos (leases), a fatia que ainda restava na Technip Energies em 2021 nem os dividendos recebidos. O EBITDA de 2026 é a projeção da empresa (~US$2,19 bi sem efeito de câmbio). Cada fator é medido em escala multiplicativa: as quatro barras, multiplicadas, dão a alta total.</p>
+  <ol>
+    <li><b>O lucro operacional quase quadruplicou (mais da metade da alta).</b> O EBITDA ajustado foi de US$580 mi em 2021 para ~US$2,2 bi em 2026. A receita subiu ~65% (US$6,4 → 10,7 bi), mas a <b>margem</b> mais que dobrou: de 9,1% para cerca de 21%. Com o mesmo número de navios e fábricas, cada dólar de receita passou a deixar muito mais lucro.</li>
+    <li><b>O mercado passou a pagar mais caro por esse lucro (~1/4 da alta).</b> Em 2021 a empresa valia ~6× o EBITDA, preço de quem desconfia. Hoje vale ~10×. Os investidores pagam mais porque o lucro ficou mais previsível (carteira de ~US$16 bi), o balanço ficou limpo e o dinheiro volta para o acionista.</li>
+    <li><b>A dívida virou caixa (~1/10 da alta).</b> Em 2021 havia US$680 mi de dívida líquida; hoje há US$645 mi de caixa líquido. Esse valor, que antes ia para os credores, agora é do acionista.</li>
+    <li><b>Menos ações dividindo o bolo (~6% da alta).</b> As recompras cortaram o número de ações de ~451 para ~389 milhões (−14%). Cada ação restante tem uma fatia maior.</li>
+  </ol>
+
+  <h2>Lucro, pedidos e preço, lado a lado <small>(2021 = 100)</small></h2>
+  <div class="card"><div class="legend" id="idxLegend"></div><div class="chart tall" id="cIdx"></div></div>
+  <p>Repare na ordem: <b>os pedidos subiram primeiro</b> (2022–23), <b>o lucro veio depois</b> (2024–26, quando os contratos viraram receita) e <b>o preço acompanhou e antecipou</b>. O preço subiu mais que o lucro porque o múltiplo também subiu, e por isso ele caiu mais rápido quando os pedidos fraquejaram no 3T26.</p>
+
+  <h2>O que eles fizeram</h2>
+  <div class="moves">
+    <div class="move"><b>1. Encolheram para ficar mais fortes.</b> Em fev/2021 separaram a Technip Energies (refino e GNL, negócio de margem baixa e risco alto). Ficou uma empresa focada em subsea, onde ela é líder.</div>
+    <div class="move"><b>2. Mudaram o jeito de vender.</b> O iEPCI (um contrato para o campo inteiro) e o Subsea 2.0 (equipamento padronizado) dão margem maior, prazo menor e menos concorrência, porque só ela junta equipamento, dutos e navios.</div>
+    <div class="move"><b>3. Disseram não a contratos ruins.</b> A margem saiu de ~9% para ~21%. Isso só acontece quando a empresa escolhe projetos e preço, e não só volume.</div>
+    <div class="move"><b>4. Limparam o balanço.</b> A dívida bruta caiu de US$4,5 bi (2019) para US$0,4 bi, com dinheiro da venda das ações da Technip Energies e com caixa próprio. Ganharam grau de investimento: S&amp;P (mar/2024), Fitch (jun/2024), Moody’s (jan/2025, e de novo em set/2025).</div>
+    <div class="move"><b>5. Devolveram o caixa.</b> As recompras começaram em jul/2022 e o dividendo voltou em 2023. Em 2025 foram ~US$1 bi devolvidos, quase 70% do caixa livre, e há US$2 bi a mais autorizados.</div>
+    <div class="move"><b>6. Pegaram uma boa onda.</b> Depois de 2021 as petroleiras voltaram a investir em águas profundas (Brasil, Guiana, Golfo do México, Noruega, África), onde o barril é barato de produzir e dura décadas. A TechnipFMC estava pronta para capturar isso.</div>
+  </div>
+
+  <h2>Ano a ano</h2>
+  <div class="tablewrap"><table class="ann" id="yby"></table></div>
+  <p class="note">EBITDA ajustado de 2017–2020 não é comparável (a empresa incluía a Technip Energies e mudou o critério), por isso ficou de fora. Pedidos = “inbound orders” do ano inteiro. Carteira = backlog no fim do ano. 2026: até o 3º trimestre e preço de 11/12.</p>
+  <div class="years-story" id="story"></div>
+
+  <h2>E daqui para frente?</h2>
+  <p>Hoje a ação está a ~18× o lucro dos últimos 12 meses (US$3,18 por ação) e ~10× o EBITDA. Isso já não é preço de desconfiança. Para subir de novo, a história precisa de <b>pedidos novos</b>: a empresa promete pelo menos US$14,5 bi em Subsea nos próximos 5 trimestres, e o 3T26 veio fraco (book-to-bill 0,8). Os pontos a acompanhar:</p>
+  <ul>
+    <li><b>Fev/2027:</b> resultado do 4T26, pedidos do trimestre e guidance completo de 2027 (receita Subsea de US$10,0–10,4 bi, margem de 22,5–24%).</li>
+    <li><b>Ritmo da recompra</b>, que continua diminuindo o número de ações.</li>
+    <li><b>Concorrência com a Saipem7</b> e o preço do petróleo, que pode adiar decisões de projeto.</li>
+  </ul>
+
+  <h3>Fontes desta aba</h3>
+  <ul class="srcs">
+    <li><a href="https://businesswire.com/news/home/20220223006204/en/TechnipFMC-Announces-Fourth-Quarter-2021-Results/" target="_blank" rel="noopener">Resultado de 2021</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145923000013/technipfmc20221231-8kerex.htm" target="_blank" rel="noopener">2022</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145924000043/technipfmc20231231-8kerex.htm" target="_blank" rel="noopener">2023</a> · <a href="https://www.businesswire.com/news/home/20260219812902/en" target="_blank" rel="noopener">2025 (com 2024 comparado)</a> · <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-second-quarter-2026-results/" target="_blank" rel="noopener">2º tri 2026</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145926000050/technipfmc2026930-8kerex.htm" target="_blank" rel="noopener">3º tri 2026</a></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1681459/000168145925000036/fti-20241231.htm" target="_blank" rel="noopener">10-K de 2024</a> (notas de crédito S&amp;P e Fitch) e <a href="https://app.edgar.tools/companies/FTI/disclosures/debt" target="_blank" rel="noopener">histórico de dívida</a> (Moody’s)</li>
+    <li>Dividendos e recompras: <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-initiation-of-quarterly-dividend-and-additional-400-million-share-repurchase-authorization/" target="_blank" rel="noopener">início do dividendo (2023)</a>, <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-quarterly-dividend-and-additional-1-billion-share-repurchase-authorization/" target="_blank" rel="noopener">+US$1 bi (2024)</a>, <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-quarterly-dividend-and-additional-2-billion-share-repurchase-authorization/" target="_blank" rel="noopener">+US$2 bi (2025)</a></li>
+    <li>Venda de ações da Technip Energies: <a href="https://www.businesswire.com/news/home/20210902005899/en" target="_blank" rel="noopener">set/2021</a>, <a href="https://www.businesswire.com/news/home/20220110005926/en" target="_blank" rel="noopener">jan/2022</a></li>
+    <li>Reação ao 3T26: <a href="https://uk.investing.com/news/stock-market-news/earnings-call-transcript-technipfmc-tops-q3-2026-estimates-but-shares-fall-93CH-4942393" target="_blank" rel="noopener">Investing.com</a></li>
+    <li>Números de lucro, caixa, dívida e ações: SEC XBRL (aba Números). Preço: Yahoo Finance.</li>
+  </ul>
 </section>
 
 <!-- ============================================================ ESTUDO -->

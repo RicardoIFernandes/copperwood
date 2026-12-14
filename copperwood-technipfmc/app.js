@@ -1,5 +1,7 @@
 // TechnipFMC study notebook: timeline, numbers and charts from the JSON the daily pipeline writes.
+import { setupAlta } from './alta.js';
 const $ = (s, el = document) => el.querySelector(s);
+let drawAlta = () => {};
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nf = (v, d = 1) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
 const money = v => v == null ? '—' : (Math.abs(v) >= 1e9 ? 'US$' + nf(v / 1e9, 2) + ' bi' : 'US$' + nf(v / 1e6, 0) + ' mi');
@@ -25,6 +27,7 @@ function show() {
   tabs.forEach(t => t.hidden = t.id !== tab);
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   if (tab === 'numeros') drawCharts();
+  if (tab === 'alta') drawAlta();
 }
 addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
 
@@ -277,7 +280,7 @@ document.querySelector('.range').addEventListener('click', e => {
   document.querySelectorAll('.range button').forEach(x => x.classList.toggle('on', x === b));
   drawCharts();
 });
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawCharts, 150); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { drawCharts(); if (!$('#alta').hidden) drawAlta(); }, 150); });
 
 // ------------------------------------------------------------------ pipeline tab
 if (meta) {
@@ -291,4 +294,5 @@ if (meta) {
   $('#errs').innerHTML = (meta.errors || []).length ? meta.errors.map(e => `<li><code>${esc(e)}</code></li>`).join('') : '<li>Nenhum.</li>';
 }
 
+drawAlta = setupAlta({ fin, px, showTip, hideTip });
 drawYears(); drawFeed(); show();
