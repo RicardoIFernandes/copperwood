@@ -4,38 +4,271 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>TechnipFMC — estudo independente e linha do tempo</title>
-<meta name="description" content="Página de estudo independente sobre a TechnipFMC: linha do tempo de notícias atualizada todo dia, números da SEC e um estudo aprofundado.">
-<link rel="icon" href="data:,">
+<title>TechnipFMC — caderno de estudo independente</title>
+<meta name="description" content="Caderno de estudo independente sobre a TechnipFMC: leitura em capítulos, números da SEC e linha do tempo de notícias atualizada todo dia.">
+<link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <div>
-        <h1>TechnipFMC <span class="tick">NYSE: FTI</span></h1>
-        <p class="sub">Caderno de estudo independente · atualizado todo dia por um pipeline automático</p>
+
+<!-- ============================================================ ENTRADA -->
+<div id="wel" class="wel" hidden>
+  <header><img src="logo.svg" alt=""><b>Copperwood Research</b><span>Estudo independente</span></header>
+  <main>
+    <section>
+      <p class="kicker">TechnipFMC · NYSE: FTI</p>
+      <h1>A empresa do fundo do mar, explicada do começo ao fim.</h1>
+      <p class="lead">Um caderno que se atualiza sozinho todo dia. Uma leitura em capítulos sobre o que a TechnipFMC faz, por que a ação subiu ~10 vezes desde 2021 e onde você pode entrar. Mais de 900 notícias numa linha do tempo e os números oficiais da SEC.</p>
+      <div class="cta">
+        <a class="btn go" href="#leitura">Começar a leitura</a>
+        <a class="btn ghost" href="#linha">Ver a linha do tempo</a>
       </div>
-      <div class="upd" id="upd">carregando…</div>
-    </div>
+      <p class="alt" id="welUpd"></p>
+    </section>
+    <ol class="welcards" aria-label="Resumo">
+      <li><h2>A ação desde 2021</h2><div class="wc"><div class="spark" id="spark"></div><div class="big" id="welMult"></div></div></li>
+      <li><h2>O que sustenta a alta</h2><div class="wc trio" id="welTrio"></div></li>
+      <li><h2>Últimas da linha do tempo</h2><div class="wc news" id="welNews"></div></li>
+    </ol>
+  </main>
+  <footer>Página pessoal de estudo, sem vínculo com a TechnipFMC. Não é recomendação de investimento. As manchetes apontam para as fontes originais.</footer>
+</div>
+
+<!-- ============================================================ SITE -->
+<div id="site" hidden>
+<header class="top">
+  <div class="bar">
+    <a class="home" href="#inicio" title="Início"><img src="logo.svg" alt=""><span><b>TechnipFMC</b> <small>caderno de estudo</small></span></a>
     <nav class="tabs" id="tabs">
+      <a href="#leitura" data-tab="leitura">Leitura</a>
       <a href="#linha" data-tab="linha">Linha do tempo</a>
-      <a href="#numeros" data-tab="numeros">Números</a>
-      <a href="#alta" data-tab="alta">Por que a ação subiu</a>
-      <a href="#estudo" data-tab="estudo">Estudo aprofundado</a>
-      <a href="#ajudar" data-tab="ajudar">Como ajudar a empresa</a>
-      <a href="#fontes" data-tab="fontes">Fontes e pipeline</a>
+      <a href="#fontes" data-tab="fontes">Fontes</a>
     </nav>
+    <div class="upd" id="upd"></div>
   </div>
+  <div class="progress"><i id="prog"></i></div>
 </header>
 
-<p class="disclaimer wrap">Página pessoal de estudo, <b>sem vínculo com a TechnipFMC</b>. Não é recomendação de investimento. As manchetes apontam para as fontes originais; nenhum texto de notícia é copiado aqui.</p>
+<main>
 
-<main class="wrap">
+<!-- ============================================================ LEITURA -->
+<section id="leitura" class="tab read" hidden>
+  <aside class="toc"><p>Capítulos</p><ol id="toc"></ol></aside>
+  <article class="chapters">
+
+  <div class="chap" id="c1" data-t="Em 1 minuto">
+    <h2>Em 1 minuto</h2>
+    <p class="asof">Escrito em dezembro de 2026, com dados até o 3º trimestre de 2026. Os números com <span class="live">fundo verde</span> se atualizam sozinhos todo dia.</p>
+    <ul class="tldr">
+      <li><b>O que é:</b> a maior fornecedora de equipamentos e projetos para <b>produção de petróleo e gás no fundo do mar</b> (subsea). Também vende equipamento de superfície para poços em terra.</li>
+      <li><b>Tamanho:</b> receita de <span class="live" data-k="ttmRev"></span> nos últimos 12 meses, ~22 mil funcionários, valor de mercado de <span class="live" data-k="mcap"></span>.</li>
+      <li><b>Como ganha dinheiro:</b> contratos longos (2–4 anos) com petroleiras como Petrobras, ExxonMobil, Equinor, bp, Shell, TotalEnergies e Chevron. Hoje tem <b>~US$16 bi</b> de carteira contratada, quase dois anos de receita.</li>
+      <li><b>Por que a ação subiu ~10×:</b> o lucro operacional quase quadruplicou, o mercado passou a pagar mais por ele, a dívida virou caixa e as recompras diminuíram o número de ações (capítulo 4).</li>
+      <li><b>Dinheiro:</b> caixa líquido de <span class="live" data-k="netCash"></span>, caixa livre de <span class="live" data-k="ttmFcf"></span> em 12 meses. A maior parte volta para o acionista.</li>
+      <li><b>Riscos:</b> preço do petróleo, poucos clientes grandes (dois deles = 29% da receita de 2025) e a fusão das concorrentes Saipem e Subsea7.</li>
+    </ul>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <div class="chap" id="c2" data-t="O que a empresa faz">
+    <h2>O que a empresa faz</h2>
+    <p>Pense num campo de petróleo a 2.000 metros de profundidade. No fundo do mar ficam as <b>árvores de natal molhadas</b> (válvulas em cima de cada poço), os <b>manifolds</b> (que juntam vários poços), as <b>bombas e separadores</b>, e os <b>dutos rígidos e flexíveis</b> que levam o óleo até a plataforma (FPSO). A TechnipFMC desenha, fabrica e instala tudo isso.</p>
+    <div class="two">
+      <div class="box">
+        <h4>Subsea <small>~88% da receita</small></h4>
+        <ul>
+          <li><b>Sistemas de produção submarina:</b> árvores, manifolds, controles. Já entregou mais de 200 árvores só para a ExxonMobil na Guiana.</li>
+          <li><b>Dutos, umbilicais e risers (SURF):</b> forte em <b>dutos flexíveis</b>, com fábrica no Brasil, e agora em duto flexível <b>híbrido</b> (com fibra de carbono).</li>
+          <li><b>Frota:</b> 16 navios (8 próprios, 6 em joint ventures, 2 afretados).</li>
+          <li><b>Serviços:</b> manutenção, intervenção em poços e robôs submarinos (Schilling Robotics).</li>
+          <li><b>Digital:</b> a plataforma <a href="https://www.technipfmc.com/en/what-we-do/subsea/subsea-studio/" target="_blank" rel="noopener">Subsea Studio</a>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>Surface Technologies <small>~12% da receita</small></h4>
+        <ul>
+          <li>Cabeças de poço e árvores para poços em terra e águas rasas, principalmente no Oriente Médio e no Mar do Norte.</li>
+          <li>Fraturamento hidráulico (iComplete, CyberFrac) e sistemas de controle (UCOS).</li>
+          <li>Conexões de alta pressão Chiksan e Weco.</li>
+          <li>Fábricas novas em Dhahran (Arábia Saudita) e Abu Dhabi.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>O jeito de vender, que é o segredo</h3>
+    <p><b>iEPCI</b> quer dizer “engenharia, compra, construção e instalação integradas”: um contrato só para o campo inteiro, do equipamento à instalação com navio próprio. A petroleira lida com um fornecedor em vez de três ou quatro e, segundo a empresa, o primeiro óleo sai meses antes. Para a TechnipFMC, a margem é maior e a concorrência cai. Segundo o 10-K, o iEPCI já é quase <b>um terço do mercado submarino</b> que ela disputa.</p>
+    <p><b>Subsea 2.0</b> é a parte industrial: árvores e manifolds “configuráveis”, como um carro com opcionais, em vez de projeto sob medida. Isso significa menos peças, entrega mais rápida e fábrica mais cheia. Junto vêm <b>contratos-quadro</b> longos, como o de 20 anos com a Chevron na Austrália.</p>
+    <p><b>Carteira:</b> no 3T26 o backlog era de US$16,07 bi (Subsea US$15,49 bi). Em Subsea, ~US$1,9 bi vira receita no resto de 2026, US$6,06 bi em 2027 e US$7,5 bi de 2028 em diante.</p>
+    <h3>Como ler os anúncios de contrato</h3>
+    <p>A empresa raramente diz o valor exato. Ela usa palavras com faixas definidas, que a linha do tempo mostra em cada contrato:</p>
+    <div class="tablewrap"><table class="sizes"><tr><th>Palavra</th><th>Faixa (parte da TechnipFMC)</th></tr>
+      <tr><td><span class="sz significant">significant</span></td><td>US$75–250 milhões</td></tr>
+      <tr><td><span class="sz substantial">substantial</span></td><td>US$250–500 milhões</td></tr>
+      <tr><td><span class="sz large">large</span></td><td>US$500 milhões–1 bilhão</td></tr>
+      <tr><td><span class="sz major">major</span></td><td>acima de US$1 bilhão</td></tr></table></div>
+  </div>
+
+  <div class="chap" id="c3" data-t="De onde ela veio">
+    <h2>De onde ela veio</h2>
+    <ol class="steps">
+      <li><b>Até 2016</b><span>Duas empresas: a americana <b>FMC Technologies</b> (equipamento submarino, Houston) e a francesa <b>Technip</b> (engenharia e instalação, Paris).</span></li>
+      <li><b>Jan/2017</b><span>Fusão que cria a TechnipFMC, com ações em Nova York e Paris.</span></li>
+      <li><b>2019–2020</b><span>Anos difíceis. O antigo caso de corrupção da Technip é encerrado com acordos com os EUA, a França e o Brasil. Em 2020, a pandemia e baixas contábeis bilionárias.</span></li>
+      <li><b>Fev/2021</b><span>A engenharia de refinarias e GNL vira outra empresa, a <b>Technip Energies</b>. O que fica é subsea e superfície.</span></li>
+      <li><b>Fev/2022</b><span>Sai da bolsa de Paris; a ação fica só na NYSE (FTI).</span></li>
+      <li><b>2022–2026</b><span>Os pedidos voltam, a carteira passa de US$16 bi, as margens dobram e a empresa volta a pagar dividendos e recomprar ações.</span></li>
+    </ol>
+  </div>
+
+  <div class="chap" id="c4" data-t="Por que a ação subiu">
+    <h2>Por que a ação subiu ~10×</h2>
+    <div class="kpis" id="altaKpis"></div>
+    <p>No fim de 2021 a TechnipFMC valia ~US$2,7 bi na bolsa. Hoje vale ~US$22,5 bi. A ação chegou a <b>US$80</b> em setembro de 2026 e voltou para perto de US$58. De onde veio essa multiplicação? Dá para fazer a conta.</p>
+    <p>Preço da ação = (valor da empresa − dívida líquida) ÷ número de ações. E valor da empresa = lucro operacional (EBITDA) × o múltiplo que o mercado aceita pagar. Por isso a alta se divide em quatro motores:</p>
+    <div class="card"><div class="chart short" id="cDecomp"></div><div id="decompLegend" class="legend wrapl"></div></div>
+    <div class="tablewrap"><table class="guide" id="decompTable"></table></div>
+    <p class="note">Conta simplificada: não inclui arrendamentos, a fatia que restava na Technip Energies em 2021 nem dividendos. O EBITDA de 2026 é a projeção da empresa (~US$2,19 bi sem câmbio). Os fatores se multiplicam: juntos dão a alta total.</p>
+    <ol class="reasons">
+      <li><b>O lucro operacional quase quadruplicou (mais da metade da alta).</b> O EBITDA ajustado foi de US$580 mi (2021) para ~US$2,2 bi (2026). A receita subiu ~65%, mas a <b>margem</b> mais que dobrou: de 9,1% para ~21%. Com os mesmos navios e fábricas, cada dólar vendido passou a deixar muito mais lucro.</li>
+      <li><b>O mercado passou a pagar mais por esse lucro (~1/4).</b> Em 2021 a empresa valia ~6× o EBITDA, preço de quem desconfia. Hoje vale ~10×, porque o lucro ficou mais previsível (carteira de ~US$16 bi), o balanço está limpo e o dinheiro volta para o acionista.</li>
+      <li><b>A dívida virou caixa (~1/10).</b> Em 2021 havia US$680 mi de dívida líquida; hoje há US$645 mi de caixa líquido. Esse valor, que antes ia para os credores, agora é do acionista.</li>
+      <li><b>Menos ações dividindo o bolo (~6%).</b> As recompras cortaram as ações de ~451 para ~389 milhões (−14%).</li>
+    </ol>
+    <h3>Pedidos, lucro e preço, lado a lado <small>(2021 = 100)</small></h3>
+    <div class="card"><div class="legend" id="idxLegend"></div><div class="chart tall" id="cIdx"></div></div>
+    <p>Repare na ordem: <b>os pedidos subiram primeiro</b> (2022–23), <b>o lucro veio depois</b> (2024–26, quando os contratos viraram receita) e <b>o preço antecipou</b> os dois. Como o múltiplo também subiu, o preço andou mais rápido que o lucro, e por isso caiu mais rápido quando os pedidos fraquejaram no 3T26.</p>
+  </div>
+
+  <div class="chap" id="c5" data-t="O que eles fizeram">
+    <h2>O que eles fizeram</h2>
+    <div class="moves">
+      <div class="move"><span class="n">1</span><b>Encolheram para ficar mais fortes.</b> Em fev/2021 separaram a Technip Energies (refino e GNL: margem baixa, risco alto) e ficaram focados em subsea, onde são líderes.</div>
+      <div class="move"><span class="n">2</span><b>Mudaram o jeito de vender.</b> O iEPCI e o Subsea 2.0 dão margem maior, prazo menor e menos concorrência, porque só ela junta equipamento, dutos e navios.</div>
+      <div class="move"><span class="n">3</span><b>Disseram não a contrato ruim.</b> A margem foi de ~9% para ~21%. Isso só acontece escolhendo projeto e preço, e não só volume.</div>
+      <div class="move"><span class="n">4</span><b>Limparam o balanço.</b> A dívida bruta caiu de US$4,5 bi (2019) para US$0,4 bi. Ganharam grau de investimento: S&amp;P (mar/2024), Fitch (jun/2024), Moody’s (jan/2025 e de novo em set/2025).</div>
+      <div class="move"><span class="n">5</span><b>Devolveram o caixa.</b> Recompras desde jul/2022, dividendo desde 2023. Em 2025 foram ~US$1 bi, quase 70% do caixa livre, e há mais US$2 bi autorizados.</div>
+      <div class="move"><span class="n">6</span><b>Pegaram a onda certa.</b> Depois de 2021 as petroleiras voltaram a investir em águas profundas (Brasil, Guiana, Golfo do México, Noruega, África), onde o barril é barato e dura décadas.</div>
+    </div>
+  </div>
+
+  <div class="chap" id="c6" data-t="Ano a ano">
+    <h2>Ano a ano, de 2017 a 2026</h2>
+    <div class="years-story" id="story"></div>
+    <h3>A tabela completa</h3>
+    <div class="tablewrap"><table class="ann" id="yby"></table></div>
+    <p class="note">EBITDA ajustado de 2017–2020 não é comparável (incluía a Technip Energies e o critério mudou). Pedidos = “inbound orders” do ano. Carteira = backlog no fim do ano. 2026 = até o 3º trimestre, com preço do último pregão. Preços antes de fev/2021 vêm ajustados pela separação da Technip Energies.</p>
+  </div>
+
+  <div class="chap" id="c7" data-t="Os números de hoje">
+    <h2>Os números de hoje</h2>
+    <div class="range"><span>Período dos gráficos:</span><button data-r="5" class="on">5 anos</button><button data-r="99">Desde 2016</button></div>
+    <p class="note" id="rangeNote"></p>
+    <div class="grid2">
+      <figure class="card"><figcaption>Receita por trimestre</figcaption><div class="chart" id="cRev"></div></figure>
+      <figure class="card"><figcaption>Lucro líquido por trimestre</figcaption><div class="chart" id="cNI"></div></figure>
+      <figure class="card"><figcaption>Caixa livre por trimestre <small>caixa operacional − capex</small></figcaption><div class="chart" id="cFCF"></div></figure>
+      <figure class="card"><figcaption>Carteira contratada (RPO)</figcaption><div class="chart" id="cRPO"></div></figure>
+      <figure class="card"><figcaption>Dinheiro devolvido ao acionista</figcaption><div class="legend"><span><i style="background:var(--c1)"></i>Recompras</span><span><i style="background:var(--c2)"></i>Dividendos</span></div><div class="chart" id="cRet"></div></figure>
+      <figure class="card"><figcaption>Ações em circulação</figcaption><div class="chart" id="cSh"></div></figure>
+    </div>
+    <figure class="card wide"><figcaption>Preço da ação (FTI) <small>pontos = contratos “large” (US$500 mi–1 bi) e “major” (acima de US$1 bi); clique para abrir</small></figcaption><div class="chart tall" id="cPx"></div></figure>
+    <h3>Por ano <small>(dados da SEC)</small></h3>
+    <div class="tablewrap"><table class="ann" id="ann"></table></div>
+    <ul class="caveats">
+      <li><b>2016</b> é só a FMC Technologies. <b>2017–18</b> incluem a Technip Energies; a partir de 2019 os números já vêm sem ela.</li>
+      <li><b>RPO não é o mesmo que backlog</b>: no 3T26, backlog de US$16,07 bi e RPO de US$15,1 bi.</li>
+      <li>Os trimestres saem dos acumulados do ano entregues à SEC (4º tri = ano − 9 meses).</li>
+    </ul>
+    <h3>O que a empresa prometeu <small>(29/10/2026)</small></h3>
+    <div class="tablewrap"><table class="guide">
+      <tr><th></th><th>2026</th><th>2027</th></tr>
+      <tr><td>Receita Subsea</td><td>US$9,6–9,8 bi</td><td>US$10,0–10,4 bi</td></tr>
+      <tr><td>Margem EBITDA ajustada Subsea</td><td>21–22%</td><td>22,5–24%</td></tr>
+      <tr><td>Receita Surface Technologies</td><td>US$1,15–1,3 bi</td><td>—</td></tr>
+      <tr><td>Margem EBITDA ajustada Surface</td><td>16,5–18%</td><td>—</td></tr>
+      <tr><td>Caixa livre</td><td>US$1,45–1,55 bi</td><td>—</td></tr>
+      <tr><td>Capex</td><td>~US$340 mi</td><td>—</td></tr>
+      <tr><td>Pedidos Subsea nos próximos 5 trimestres</td><td colspan="2">pelo menos US$14,5 bi</td></tr>
+    </table></div>
+  </div>
+
+  <div class="chap" id="c8" data-t="Clientes e concorrência">
+    <h2>Clientes, concorrência e energia nova</h2>
+    <p><b>Clientes:</b> mais de 40, mas concentrados. Em 2025, <b>dois responderam por 15,5% e 14,0% da receita</b>. O 10-K não diz os nomes, mas o histórico de contratos aponta Petrobras e ExxonMobil. Os mercados-chave são o pré-sal no Brasil, a Guiana, o Golfo do México (campos 20K da bp), o Mar do Norte (Equinor), a África Ocidental, a Austrália e a Malásia (PETRONAS).</p>
+    <div class="two">
+      <div class="box"><h4>Concorrentes</h4><ul>
+        <li><b>Equipamento submarino:</b> Baker Hughes, OneSubsea (SLB, Aker e Subsea7).</li>
+        <li><b>Instalação e dutos:</b> Saipem e Subsea7, que estão se fundindo na <b>Saipem7</b> (~€21 bi de receita, ~€43 bi de carteira). Segundo a imprensa, a TechnipFMC, a ExxonMobil e a Petrobras levantaram objeções no CADE (<a href="https://www.offshore-technology.com/news/saipems-shareholders-approve-merger-subsea7/" target="_blank" rel="noopener">Offshore Technology</a>, <a href="https://www.marinelink.com/news/saipem-subsea-clear-key-us-regulatory-541726" target="_blank" rel="noopener">MarineLink</a>).</li>
+        <li><b>Superfície:</b> Baker Hughes, Cactus, SLB, Halliburton.</li>
+      </ul></div>
+      <div class="box"><h4>Energia nova e digital</h4><ul>
+        <li><b>Carbono:</b> o primeiro sistema iEPCI 100% elétrico, para a Northern Endurance Partnership (Reino Unido).</li>
+        <li><b>Eólica flutuante:</b> cabo dinâmico de 66 kV qualificado em out/2026; parceria com a Prysmian.</li>
+        <li><b>IA:</b> certificação <a href="https://www.technipfmc.com/en/media/news/2026/07/technipfmc-achieves-isoiec-42001-certification-strengthening-responsible-ai-governance/" target="_blank" rel="noopener">ISO/IEC 42001</a> (jul/2026).</li>
+      </ul></div>
+    </div>
+    <p><b>A vantagem:</b> só ela junta equipamento, dutos flexíveis e navios na mesma casa. Por isso o iEPCI é difícil de copiar.</p>
+  </div>
+
+  <div class="chap" id="c9" data-t="Riscos e o que vem">
+    <h2>Riscos e o que vem por aí</h2>
+    <p>Hoje a ação está a <b>~18× o lucro</b> dos últimos 12 meses e ~10× o EBITDA. Isso já não é preço de desconfiança: para subir de novo, a história precisa de <b>pedidos novos</b>.</p>
+    <div class="two">
+      <div class="box"><h4>O que pode dar errado</h4><ul>
+        <li><b>Petróleo</b> baixo por muito tempo adia projetos.</li>
+        <li><b>Concentração:</b> dois clientes ≈ 30% da receita.</li>
+        <li><b>Execução:</b> contratos longos de preço fechado.</li>
+        <li><b>Saipem7:</b> um rival com mais escala.</li>
+        <li><b>Valuation:</b> cortes de preço-alvo em dez/2026 (UBS de US$89 para US$85; Goldman neutro, alvo de US$70).</li>
+      </ul></div>
+      <div class="box"><h4>O que acompanhar</h4><ul>
+        <li><b>Fev/2027:</b> resultado do 4T26 e guidance de 2027.</li>
+        <li><b>Pedidos Subsea:</b> vão chegar a US$14,5 bi em 5 trimestres? O 3T26 veio em 0,8 de book-to-bill.</li>
+        <li><b>Guiana, bp 20K e Petrobras:</b> os próximos grandes contratos.</li>
+        <li><b>Recompras</b> e a queda no número de ações.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="chap" id="c10" data-t="Como você pode ajudar">
+    <h2>Como você pode ajudar a empresa</h2>
+    <p class="asof">Ideias minhas para você, não algo que a empresa pediu. Uma empresa de US$20+ bi não compra direto de um fundador sozinho. O caminho realista é pela <b>cadeia de fornecedores</b> dela.</p>
+    <div class="idea best">
+      <span class="tag">Melhor encaixe com o que você já faz</span>
+      <h4>1. Um SaaS para os pequenos fornecedores dela em Houston</h4>
+      <p>Para vender à TechnipFMC, uma oficina, usinagem ou empresa de inspeção precisa: entrar no <b>SAP Ariba</b> e na <b>Global Qualified Suppliers List</b>; passar por auditorias <b>comercial, de qualidade e de segurança (HSE)</b>; cumprir as <b>Supplier Integrity Expectations</b>; e entregar a cada pedido a papelada técnica (certificados de material, rastreabilidade, inspeção, o “data book”). Hoje isso vive em planilhas.</p>
+      <p>A ideia: um <b>“Copperwood Supplier”</b> com cofre de certificados (ISO 9001, API Q1, API 6A/17D, seguros) e <b>aviso antes de vencer</b>, checklist por cliente, data book em PDF gerado a partir de fotos e certificados, indicadores de HSE e painel de não conformidades.</p>
+      <p><b>Validar em 30 dias:</b> 10 entrevistas com fornecedores pequenos do Energy Corridor, Channelview e Pasadena. Se 5 disserem “isso me custa um funcionário”, existe produto. Sem usar a marca da TechnipFMC: o produto serve para fornecedor de qualquer petroleira.</p>
+      <p class="src"><a href="https://www.technipfmc.com/en/services/suppliers/" target="_blank" rel="noopener">Página de fornecedores</a> · <a href="https://www.technipfmc.com/media/0j0bswcw/supplier-user-guide-ariba-sourcing-and-slp-v1.pdf" target="_blank" rel="noopener">guia do Ariba (PDF)</a></p>
+    </div>
+    <div class="two">
+      <div class="idea"><h4>2. Virar fornecedor de software</h4><p>O caminho é o mesmo (Ariba e qualificação), mais perguntas de segurança e de governança de IA (a empresa é ISO 42001). Um piloto pago numa unidade local é a porta de entrada.</p></div>
+      <div class="idea"><h4>3. Trabalhar lá ou como consultor</h4><p>A empresa investe em software (Subsea Studio, gêmeos digitais, IA). Há vagas de dados, software e IA aplicada, com Houston como polo. Este caderno serve como prova de estudo.</p></div>
+    </div>
+    <h3>Próximos passos</h3>
+    <ol class="steps small">
+      <li><b>Esta semana</b><span>Ler o 10-K de 2025: as seções “Business” e “Risk Factors”.</span></li>
+      <li><b>Até fevereiro</b><span>Fazer as 10 entrevistas com fornecedores antes de escrever código.</span></li>
+      <li><b>Fev/2027</b><span>Ouvir a teleconferência do 4T26 e anotar as perguntas dos analistas.</span></li>
+      <li><b>Se a dor existir</b><span>MVP: cofre de certificados com aviso de vencimento.</span></li>
+    </ol>
+  </div>
+
+  <div class="chap" id="c11" data-t="Fontes do estudo">
+    <h2>Fontes do estudo</h2>
+    <ul class="srcs">
+      <li>Resultados anuais: <a href="https://businesswire.com/news/home/20220223006204/en/TechnipFMC-Announces-Fourth-Quarter-2021-Results/" target="_blank" rel="noopener">2021</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145923000013/technipfmc20221231-8kerex.htm" target="_blank" rel="noopener">2022</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145924000043/technipfmc20231231-8kerex.htm" target="_blank" rel="noopener">2023</a> · <a href="https://www.businesswire.com/news/home/20260219812902/en" target="_blank" rel="noopener">2025 (com 2024)</a></li>
+      <li>2026: <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-second-quarter-2026-results/" target="_blank" rel="noopener">2º trimestre</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145926000050/technipfmc2026930-8kerex.htm" target="_blank" rel="noopener">3º trimestre</a> · <a href="https://uk.investing.com/news/stock-market-news/earnings-call-transcript-technipfmc-tops-q3-2026-estimates-but-shares-fall-93CH-4942393" target="_blank" rel="noopener">reação ao 3T26</a></li>
+      <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001681459&amp;type=10-K" target="_blank" rel="noopener">Relatórios 10-K</a> (história, segmentos, clientes) · <a href="https://www.sec.gov/Archives/edgar/data/1681459/000168145925000036/fti-20241231.htm" target="_blank" rel="noopener">10-K 2024</a> (notas de crédito) · <a href="https://app.edgar.tools/companies/FTI/disclosures/debt" target="_blank" rel="noopener">histórico de dívida</a></li>
+      <li>Dividendo e recompras: <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-initiation-of-quarterly-dividend-and-additional-400-million-share-repurchase-authorization/" target="_blank" rel="noopener">2023</a> · <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-quarterly-dividend-and-additional-1-billion-share-repurchase-authorization/" target="_blank" rel="noopener">2024</a> · <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-quarterly-dividend-and-additional-2-billion-share-repurchase-authorization/" target="_blank" rel="noopener">2025</a> · venda da Technip Energies: <a href="https://www.businesswire.com/news/home/20210902005899/en" target="_blank" rel="noopener">2021</a>, <a href="https://www.businesswire.com/news/home/20220110005926/en" target="_blank" rel="noopener">2022</a></li>
+      <li><a href="https://www.technipfmc.com/en/media/press-releases/" target="_blank" rel="noopener">Press releases da empresa</a> · <a href="https://stockanalysis.com/stocks/fti/" target="_blank" rel="noopener">StockAnalysis</a> · números da SEC XBRL e preço do Yahoo Finance.</li>
+    </ul>
+  </div>
+  </article>
+</section>
 
 <!-- ============================================================ LINHA DO TEMPO -->
-<section id="linha" class="tab">
+<section id="linha" class="tab" hidden>
+  <div class="pagehead"><h2>Linha do tempo</h2><p>Tudo o que saiu sobre a TechnipFMC: comunicados oficiais desde 2015, documentos da SEC e imprensa. Atualizada todo dia.</p></div>
   <div class="years" id="years" aria-label="Notícias por ano"></div>
   <div class="filters">
     <input id="q" type="search" placeholder="Buscar: Petrobras, Guyana, iEPCI, 20K…" aria-label="Buscar">
@@ -49,287 +282,31 @@
   <button class="more" id="more" hidden>Mostrar mais</button>
 </section>
 
-<!-- ============================================================ NÚMEROS -->
-<section id="numeros" class="tab" hidden>
-  <div class="kpis" id="kpis"></div>
-  <div class="range"><span>Período:</span><button data-r="5" class="on">5 anos</button><button data-r="99">Desde 2016</button></div>
-  <p class="note" id="rangeNote"></p>
-  <div class="grid2">
-    <figure class="card"><figcaption>Receita por trimestre <small>US$</small></figcaption><div class="chart" id="cRev"></div></figure>
-    <figure class="card"><figcaption>Lucro líquido por trimestre <small>US$</small></figcaption><div class="chart" id="cNI"></div></figure>
-    <figure class="card"><figcaption>Fluxo de caixa livre por trimestre <small>caixa operacional − capex</small></figcaption><div class="chart" id="cFCF"></div></figure>
-    <figure class="card"><figcaption>Carteira contratada (RPO) no fim do trimestre <small>US$</small></figcaption><div class="chart" id="cRPO"></div></figure>
-    <figure class="card"><figcaption>Dinheiro devolvido ao acionista por ano</figcaption><div class="legend"><span><i style="background:var(--c1)"></i>Recompra de ações</span><span><i style="background:var(--c2)"></i>Dividendos</span></div><div class="chart" id="cRet"></div></figure>
-    <figure class="card"><figcaption>Ações em circulação <small>milhões</small></figcaption><div class="chart" id="cSh"></div></figure>
-  </div>
-  <figure class="card wide"><figcaption>Preço da ação (FTI), fechamento diário <small>pontos = contratos “large” (US$500 mi–1 bi) e “major” (acima de US$1 bi)</small></figcaption><div class="chart tall" id="cPx"></div></figure>
-
-  <h3>Por ano</h3>
-  <div class="tablewrap"><table class="ann" id="ann"></table></div>
-  <ul class="caveats">
-    <li><b>2016</b> é a FMC Technologies sozinha, antes da fusão com a Technip (jan/2017).</li>
-    <li><b>2017 e 2018</b> incluem a Technip Energies, separada em fev/2021. A partir de 2019 os números já vêm reapresentados só com o negócio que ficou.</li>
-    <li><b>RPO não é o mesmo que “backlog”.</b> A empresa divulga um backlog um pouco maior: US$16,07 bi no 3T26, contra US$15,1 bi de RPO.</li>
-    <li>Os números vêm das planilhas XBRL que a empresa entrega à SEC. Os trimestres são calculados a partir dos acumulados do ano, então o 4º trimestre = ano − 9 meses.</li>
-  </ul>
-
-  <h3>O que a empresa prometeu <small>(guidance de 29/10/2026)</small></h3>
-  <div class="tablewrap"><table class="guide">
-    <tr><th></th><th>2026</th><th>2027</th></tr>
-    <tr><td>Receita Subsea</td><td>US$9,6–9,8 bi</td><td>US$10,0–10,4 bi</td></tr>
-    <tr><td>Margem EBITDA ajustada Subsea</td><td>21–22%</td><td>22,5–24%</td></tr>
-    <tr><td>Receita Surface Technologies</td><td>US$1,15–1,3 bi</td><td>—</td></tr>
-    <tr><td>Margem EBITDA ajustada Surface</td><td>16,5–18%</td><td>—</td></tr>
-    <tr><td>Fluxo de caixa livre</td><td>US$1,45–1,55 bi</td><td>—</td></tr>
-    <tr><td>Capex</td><td>~US$340 mi</td><td>—</td></tr>
-    <tr><td>Pedidos Subsea nos próximos 5 trimestres</td><td colspan="2">pelo menos US$14,5 bi</td></tr>
-  </table></div>
-  <p class="src">Fonte: <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145926000050/technipfmc2026930-8kerex.htm" target="_blank" rel="noopener">release do 3º trimestre de 2026 (8-K, SEC)</a>. O guidance completo de 2027 deve vir com o resultado do 4T26, em fevereiro de 2027.</p>
-</section>
-
-<!-- ============================================================ POR QUE SUBIU -->
-<section id="alta" class="tab prose wideprose" hidden>
-  <p class="asof">Escrito em 13/12/2026. Preços de fechamento do Yahoo Finance; antes de fev/2021 eles vêm ajustados pela separação da Technip Energies, então são menores do que os da época. EBITDA ajustado, pedidos e carteira vêm dos releases de resultado anual (links no fim).</p>
-
-  <h2>A ação foi de US$5,92 para US$58 em cinco anos</h2>
-  <div class="kpis" id="altaKpis"></div>
-  <p>No fim de 2021 a TechnipFMC valia ~US$2,7 bi na bolsa. Hoje vale ~US$22,5 bi. A ação chegou a <b>US$80</b> em setembro de 2026 e voltou para perto de US$58. A pergunta é: <b>de onde veio essa multiplicação por ~10?</b> Dá para fazer a conta.</p>
-
-  <h2>A conta: quatro motores</h2>
-  <p>O preço de uma ação = (valor da empresa − dívida líquida) ÷ número de ações. E o valor da empresa = lucro operacional (EBITDA) × o múltiplo que o mercado aceita pagar. A alta de ~10× se divide assim:</p>
-  <div class="card"><div class="chart short" id="cDecomp"></div><div id="decompLegend" class="legend wrapl"></div></div>
-  <div class="tablewrap"><table class="guide" id="decompTable"></table></div>
-  <p class="note">Conta simplificada: não inclui arrendamentos (leases), a fatia que ainda restava na Technip Energies em 2021 nem os dividendos recebidos. O EBITDA de 2026 é a projeção da empresa (~US$2,19 bi sem efeito de câmbio). Cada fator é medido em escala multiplicativa: as quatro barras, multiplicadas, dão a alta total.</p>
-  <ol>
-    <li><b>O lucro operacional quase quadruplicou (mais da metade da alta).</b> O EBITDA ajustado foi de US$580 mi em 2021 para ~US$2,2 bi em 2026. A receita subiu ~65% (US$6,4 → 10,7 bi), mas a <b>margem</b> mais que dobrou: de 9,1% para cerca de 21%. Com o mesmo número de navios e fábricas, cada dólar de receita passou a deixar muito mais lucro.</li>
-    <li><b>O mercado passou a pagar mais caro por esse lucro (~1/4 da alta).</b> Em 2021 a empresa valia ~6× o EBITDA, preço de quem desconfia. Hoje vale ~10×. Os investidores pagam mais porque o lucro ficou mais previsível (carteira de ~US$16 bi), o balanço ficou limpo e o dinheiro volta para o acionista.</li>
-    <li><b>A dívida virou caixa (~1/10 da alta).</b> Em 2021 havia US$680 mi de dívida líquida; hoje há US$645 mi de caixa líquido. Esse valor, que antes ia para os credores, agora é do acionista.</li>
-    <li><b>Menos ações dividindo o bolo (~6% da alta).</b> As recompras cortaram o número de ações de ~451 para ~389 milhões (−14%). Cada ação restante tem uma fatia maior.</li>
-  </ol>
-
-  <h2>Lucro, pedidos e preço, lado a lado <small>(2021 = 100)</small></h2>
-  <div class="card"><div class="legend" id="idxLegend"></div><div class="chart tall" id="cIdx"></div></div>
-  <p>Repare na ordem: <b>os pedidos subiram primeiro</b> (2022–23), <b>o lucro veio depois</b> (2024–26, quando os contratos viraram receita) e <b>o preço acompanhou e antecipou</b>. O preço subiu mais que o lucro porque o múltiplo também subiu, e por isso ele caiu mais rápido quando os pedidos fraquejaram no 3T26.</p>
-
-  <h2>O que eles fizeram</h2>
-  <div class="moves">
-    <div class="move"><b>1. Encolheram para ficar mais fortes.</b> Em fev/2021 separaram a Technip Energies (refino e GNL, negócio de margem baixa e risco alto). Ficou uma empresa focada em subsea, onde ela é líder.</div>
-    <div class="move"><b>2. Mudaram o jeito de vender.</b> O iEPCI (um contrato para o campo inteiro) e o Subsea 2.0 (equipamento padronizado) dão margem maior, prazo menor e menos concorrência, porque só ela junta equipamento, dutos e navios.</div>
-    <div class="move"><b>3. Disseram não a contratos ruins.</b> A margem saiu de ~9% para ~21%. Isso só acontece quando a empresa escolhe projetos e preço, e não só volume.</div>
-    <div class="move"><b>4. Limparam o balanço.</b> A dívida bruta caiu de US$4,5 bi (2019) para US$0,4 bi, com dinheiro da venda das ações da Technip Energies e com caixa próprio. Ganharam grau de investimento: S&amp;P (mar/2024), Fitch (jun/2024), Moody’s (jan/2025, e de novo em set/2025).</div>
-    <div class="move"><b>5. Devolveram o caixa.</b> As recompras começaram em jul/2022 e o dividendo voltou em 2023. Em 2025 foram ~US$1 bi devolvidos, quase 70% do caixa livre, e há US$2 bi a mais autorizados.</div>
-    <div class="move"><b>6. Pegaram uma boa onda.</b> Depois de 2021 as petroleiras voltaram a investir em águas profundas (Brasil, Guiana, Golfo do México, Noruega, África), onde o barril é barato de produzir e dura décadas. A TechnipFMC estava pronta para capturar isso.</div>
-  </div>
-
-  <h2>Ano a ano</h2>
-  <div class="tablewrap"><table class="ann" id="yby"></table></div>
-  <p class="note">EBITDA ajustado de 2017–2020 não é comparável (a empresa incluía a Technip Energies e mudou o critério), por isso ficou de fora. Pedidos = “inbound orders” do ano inteiro. Carteira = backlog no fim do ano. 2026: até o 3º trimestre e preço de 11/12.</p>
-  <div class="years-story" id="story"></div>
-
-  <h2>E daqui para frente?</h2>
-  <p>Hoje a ação está a ~18× o lucro dos últimos 12 meses (US$3,18 por ação) e ~10× o EBITDA. Isso já não é preço de desconfiança. Para subir de novo, a história precisa de <b>pedidos novos</b>: a empresa promete pelo menos US$14,5 bi em Subsea nos próximos 5 trimestres, e o 3T26 veio fraco (book-to-bill 0,8). Os pontos a acompanhar:</p>
-  <ul>
-    <li><b>Fev/2027:</b> resultado do 4T26, pedidos do trimestre e guidance completo de 2027 (receita Subsea de US$10,0–10,4 bi, margem de 22,5–24%).</li>
-    <li><b>Ritmo da recompra</b>, que continua diminuindo o número de ações.</li>
-    <li><b>Concorrência com a Saipem7</b> e o preço do petróleo, que pode adiar decisões de projeto.</li>
-  </ul>
-
-  <h3>Fontes desta aba</h3>
-  <ul class="srcs">
-    <li><a href="https://businesswire.com/news/home/20220223006204/en/TechnipFMC-Announces-Fourth-Quarter-2021-Results/" target="_blank" rel="noopener">Resultado de 2021</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145923000013/technipfmc20221231-8kerex.htm" target="_blank" rel="noopener">2022</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145924000043/technipfmc20231231-8kerex.htm" target="_blank" rel="noopener">2023</a> · <a href="https://www.businesswire.com/news/home/20260219812902/en" target="_blank" rel="noopener">2025 (com 2024 comparado)</a> · <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-second-quarter-2026-results/" target="_blank" rel="noopener">2º tri 2026</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145926000050/technipfmc2026930-8kerex.htm" target="_blank" rel="noopener">3º tri 2026</a></li>
-    <li><a href="https://www.sec.gov/Archives/edgar/data/1681459/000168145925000036/fti-20241231.htm" target="_blank" rel="noopener">10-K de 2024</a> (notas de crédito S&amp;P e Fitch) e <a href="https://app.edgar.tools/companies/FTI/disclosures/debt" target="_blank" rel="noopener">histórico de dívida</a> (Moody’s)</li>
-    <li>Dividendos e recompras: <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-initiation-of-quarterly-dividend-and-additional-400-million-share-repurchase-authorization/" target="_blank" rel="noopener">início do dividendo (2023)</a>, <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-quarterly-dividend-and-additional-1-billion-share-repurchase-authorization/" target="_blank" rel="noopener">+US$1 bi (2024)</a>, <a href="https://www.technipfmc.com/en/investors/financial-news-releases/press-release/technipfmc-announces-quarterly-dividend-and-additional-2-billion-share-repurchase-authorization/" target="_blank" rel="noopener">+US$2 bi (2025)</a></li>
-    <li>Venda de ações da Technip Energies: <a href="https://www.businesswire.com/news/home/20210902005899/en" target="_blank" rel="noopener">set/2021</a>, <a href="https://www.businesswire.com/news/home/20220110005926/en" target="_blank" rel="noopener">jan/2022</a></li>
-    <li>Reação ao 3T26: <a href="https://uk.investing.com/news/stock-market-news/earnings-call-transcript-technipfmc-tops-q3-2026-estimates-but-shares-fall-93CH-4942393" target="_blank" rel="noopener">Investing.com</a></li>
-    <li>Números de lucro, caixa, dívida e ações: SEC XBRL (aba Números). Preço: Yahoo Finance.</li>
-  </ul>
-</section>
-
-<!-- ============================================================ ESTUDO -->
-<section id="estudo" class="tab prose" hidden>
-  <p class="asof">Escrito em dezembro de 2026, com dados até o 3º trimestre de 2026. Os números com <span class="live">fundo verde</span> se atualizam sozinhos.</p>
-
-  <h2>Em 1 minuto</h2>
-  <ul class="tldr">
-    <li><b>O que é:</b> a maior fornecedora de equipamentos e projetos para <b>produção de petróleo e gás no fundo do mar</b> (subsea). Também vende equipamento de superfície para poços em terra.</li>
-    <li><b>Tamanho:</b> receita de <span class="live" data-k="ttmRev"></span> nos últimos 12 meses, ~22 mil funcionários, valor de mercado de <span class="live" data-k="mcap"></span>.</li>
-    <li><b>Como ganha dinheiro:</b> contratos longos (2–4 anos) com petroleiras como Petrobras, ExxonMobil, Equinor, bp, Shell, TotalEnergies e Chevron. Hoje tem <b>~US$16 bi</b> de carteira contratada, quase dois anos de receita.</li>
-    <li><b>Por que está em alta desde 2021:</b> ela mudou o jeito de vender. Em vez de peças avulsas, vende o projeto inteiro (<b>iEPCI</b>) e equipamentos padronizados (<b>Subsea 2.0</b>). Assim ganha margem e prazo, e o cliente gasta menos.</li>
-    <li><b>Dinheiro:</b> caixa líquido positivo (<span class="live" data-k="netCash"></span>), fluxo de caixa livre de <span class="live" data-k="ttmFcf"></span> em 12 meses. A maior parte volta para o acionista via recompra de ações.</li>
-    <li><b>Principais riscos:</b> o preço do petróleo, a concentração em poucos clientes (os dois maiores foram 29% da receita de 2025) e a fusão das concorrentes Saipem e Subsea7.</li>
-  </ul>
-
-  <h2>O que a empresa faz</h2>
-  <p>Pense num campo de petróleo a 2.000 metros de profundidade. No fundo do mar ficam as <b>árvores de natal molhadas</b> (válvulas em cima de cada poço), os <b>manifolds</b> (que juntam vários poços), as <b>bombas e separadores</b>, e os <b>dutos rígidos e flexíveis</b> que levam o óleo até a plataforma (FPSO). A TechnipFMC desenha, fabrica e instala tudo isso.</p>
-  <div class="two">
-    <div class="box">
-      <h4>Subsea <small>~88% da receita</small></h4>
-      <ul>
-        <li><b>Sistemas de produção submarina (SPS):</b> árvores, manifolds, controles. Ela já entregou mais de 200 árvores só para a ExxonMobil na Guiana.</li>
-        <li><b>SURF:</b> dutos, umbilicais e risers. É forte em <b>dutos flexíveis</b>, com fábrica no Brasil, e agora em duto flexível <b>híbrido</b> (com fibra de carbono).</li>
-        <li><b>Frota própria:</b> 16 navios (8 próprios, 6 em joint ventures, 2 afretados) para instalar tudo.</li>
-        <li><b>Serviços:</b> manutenção, intervenção em poços e robôs submarinos (Schilling Robotics, ROVs).</li>
-        <li><b>Digital:</b> a plataforma <a href="https://www.technipfmc.com/en/what-we-do/subsea/subsea-studio/" target="_blank" rel="noopener">Subsea Studio</a>, para desenhar campos e escolher equipamentos mais rápido.</li>
-      </ul>
-    </div>
-    <div class="box">
-      <h4>Surface Technologies <small>~12% da receita</small></h4>
-      <ul>
-        <li>Cabeças de poço e árvores para poços em terra e águas rasas, principalmente no Oriente Médio e no Mar do Norte.</li>
-        <li>Fraturamento hidráulico (iComplete, CyberFrac) e sistemas de controle, como o UCOS.</li>
-        <li>Conexões de alta pressão Chiksan e Weco.</li>
-        <li>Fábricas novas em Dhahran (Arábia Saudita) e Abu Dhabi.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2>História em 6 datas</h2>
-  <ol class="hist">
-    <li><b>Até 2016:</b> duas empresas separadas: a americana <b>FMC Technologies</b> (equipamento submarino, Houston) e a francesa <b>Technip</b> (engenharia e instalação, Paris).</li>
-    <li><b>Jan/2017:</b> fusão que cria a TechnipFMC, com ações em Nova York e Paris.</li>
-    <li><b>2019–2020:</b> anos difíceis. Um processo de corrupção antigo da Technip é encerrado com acordos com o DOJ (EUA) e as autoridades francesa (PNF) e brasileira. Em 2020 vem um grande prejuízo contábil (baixa de goodwill na pandemia).</li>
-    <li><b>Fev/2021:</b> a área de engenharia de refinarias e GNL vira outra empresa, a <b>Technip Energies</b>. O que fica é focado em subsea e superfície.</li>
-    <li><b>Fev/2022:</b> sai da bolsa de Paris; a ação fica só na NYSE (FTI).</li>
-    <li><b>2023–2026:</b> a carteira de pedidos cresce e passa de US$16 bi, as margens sobem e a empresa volta a pagar dividendos e a recomprar ações em grande escala.</li>
-  </ol>
-
-  <h2>O modelo de negócio (e por que é bom)</h2>
-  <p><b>iEPCI</b> quer dizer “engenharia, compra, construção e instalação integradas”. Um contrato só cobre o campo inteiro, do equipamento à instalação com navio próprio. A petroleira lida com um fornecedor em vez de três ou quatro. Segundo a empresa, o primeiro óleo sai meses antes e as interfaces ficam mais baratas. Para a TechnipFMC, a margem é maior e a concorrência cai. Segundo o 10-K, o iEPCI já representa quase <b>um terço do mercado submarino</b> que ela disputa.</p>
-  <p><b>Subsea 2.0</b> é a parte industrial: árvores e manifolds “configuráveis” (como montar um carro com opcionais) em vez de projeto sob medida, o que significa menos peças, entrega mais rápida e fábrica mais cheia. Junto vem a ideia de <b>contratos-quadro</b> de longo prazo, como o de 20 anos com a Chevron na Austrália.</p>
-  <p><b>Carteira contratada:</b> no 3T26 o backlog total era de US$16,07 bi (Subsea US$15,49 bi). Para Subsea, a empresa espera converter cerca de US$1,9 bi em receita no resto de 2026, US$6,06 bi em 2027 e US$7,5 bi de 2028 em diante. Isso dá visibilidade fora do comum para a receita dos próximos dois anos.</p>
-  <p><b>Como ler os anúncios:</b> a empresa raramente diz o valor exato de um contrato. Ela usa palavras com faixas definidas, que a linha do tempo mostra em cada contrato:</p>
-  <div class="tablewrap"><table class="sizes"><tr><th>Palavra</th><th>Faixa (parte da TechnipFMC)</th></tr>
-    <tr><td><span class="sz significant">significant</span></td><td>US$75–250 milhões</td></tr>
-    <tr><td><span class="sz substantial">substantial</span></td><td>US$250–500 milhões</td></tr>
-    <tr><td><span class="sz large">large</span></td><td>US$500 milhões–1 bilhão</td></tr>
-    <tr><td><span class="sz major">major</span></td><td>acima de US$1 bilhão</td></tr></table></div>
-
-  <h2>Os números que importam</h2>
-  <div class="kpis small" id="kpis2"></div>
-  <p>Três leituras:</p>
-  <ol>
-    <li><b>Crescimento com margem:</b> a receita foi de US$6,4 bi (2021) para US$9,9 bi (2025). O lucro operacional cresceu bem mais rápido do que a receita.</li>
-    <li><b>Caixa:</b> o negócio exige pouco investimento (capex ~US$340 mi/ano). Boa parte do caixa operacional vira caixa livre, e por isso a recompra de ações é tão grande. O número de ações caiu de ~450 milhões (2021) para <span class="live" data-k="shares"></span>.</li>
-    <li><b>Ponto de atenção:</b> no 3T26 os pedidos de Subsea (US$2,05 bi) ficaram <b>abaixo</b> da receita (book-to-bill 0,8), e o backlog caiu um pouco frente a 2025. A empresa diz que vem pelo menos US$14,5 bi em pedidos nos próximos 5 trimestres. Vale acompanhar se isso se confirma.</li>
-  </ol>
-
-  <h2>Clientes</h2>
-  <p>São mais de 40 clientes ativos, mas muito concentrados: em 2025, <b>dois clientes responderam por 15,5% e 14,0% da receita</b> (o 10-K não diz os nomes, mas o histórico de contratos aponta para Petrobras e ExxonMobil). Os mercados-chave são Brasil (pré-sal), Guiana, Golfo do México (incluindo os novos campos 20K, de altíssima pressão, com a bp), Mar do Norte (Equinor), África Ocidental (Angola, Namíbia), Austrália e Malásia (PETRONAS).</p>
-
-  <h2>Concorrência</h2>
-  <ul>
-    <li><b>Equipamento submarino:</b> Baker Hughes, OneSubsea (joint venture de SLB, Aker Solutions e Subsea7).</li>
-    <li><b>Instalação e dutos (SURF):</b> Saipem e Subsea7. As duas aprovaram uma fusão, a <b>Saipem7</b>, com receita de ~€21 bi e backlog de ~€43 bi. Segundo a imprensa, a TechnipFMC, a ExxonMobil e a Petrobras levantaram objeções no CADE. A conclusão estava prevista para o 2º semestre de 2026. É o evento competitivo mais importante para acompanhar (<a href="https://www.offshore-technology.com/news/saipems-shareholders-approve-merger-subsea7/" target="_blank" rel="noopener">Offshore Technology</a>, <a href="https://www.marinelink.com/news/saipem-subsea-clear-key-us-regulatory-541726" target="_blank" rel="noopener">MarineLink</a>).</li>
-    <li><b>Superfície:</b> Baker Hughes, Cactus, SLB, Halliburton, entre outros.</li>
-    <li><b>Vantagem da TechnipFMC:</b> é a única que junta equipamento, dutos flexíveis e navios de instalação na mesma casa, e por isso o iEPCI é difícil de copiar.</li>
-  </ul>
-
-  <h2>Energia nova</h2>
-  <p>É ainda pequena na receita, mas é onde a tecnologia é reaproveitada: <b>captura e armazenamento de carbono</b> (o primeiro sistema iEPCI 100% elétrico, para a Northern Endurance Partnership no Reino Unido), <b>eólica flutuante</b> (cabo dinâmico de 66 kV qualificado em out/2026, parceria com a Prysmian) e hidrogênio. Na área digital, a empresa obteve a certificação de governança de IA <a href="https://www.technipfmc.com/en/media/news/2026/07/technipfmc-achieves-isoiec-42001-certification-strengthening-responsible-ai-governance/" target="_blank" rel="noopener">ISO/IEC 42001</a> em jul/2026.</p>
-
-  <h2>Riscos</h2>
-  <ul>
-    <li><b>Ciclo do petróleo:</b> projetos em águas profundas são decididos com anos de antecedência, mas um petróleo muito baixo por muito tempo adia novas decisões.</li>
-    <li><b>Concentração:</b> dois clientes respondem por ~30% da receita. Uma mudança de plano na Petrobras ou na Guiana pesa muito.</li>
-    <li><b>Execução:</b> contratos de preço fechado e longos. Um projeto que sai do controle pode destruir a margem (já aconteceu no setor).</li>
-    <li><b>Concorrência maior:</b> a Saipem7 cria um rival com mais escala em instalação.</li>
-    <li><b>Geopolítica e tarifas</b> sobre aço e cadeia global de fábricas.</li>
-    <li><b>Valuation:</b> depois da alta, a ação já embute parte do crescimento. Em dezembro de 2026 houve cortes de preço-alvo (UBS de US$89 para US$85, Goldman neutro com alvo de US$70).</li>
-  </ul>
-
-  <h2>O que acompanhar nos próximos meses</h2>
-  <ul class="watch">
-    <li><b>Fev/2027 — resultado do 4T26</b> e guidance completo de 2027.</li>
-    <li><b>Pedidos de Subsea:</b> se os US$14,5 bi em 5 trimestres vão se confirmar (filtre a linha do tempo por “Contratos”).</li>
-    <li><b>Saipem7:</b> conclusão da fusão e condições impostas pelo CADE.</li>
-    <li><b>Guiana</b> (ExxonMobil: Longtail, Hammerhead…), <b>bp 20K</b> no Golfo (Tiber, Paleogene) e <b>Petrobras</b> (novos FPSOs e flexíveis).</li>
-    <li><b>Recompra:</b> o ritmo de recompra e a queda no número de ações.</li>
-  </ul>
-
-  <h3>Fontes do estudo</h3>
-  <ul class="srcs">
-    <li><a href="https://www.sec.gov/Archives/edgar/data/0001681459/000168145926000050/technipfmc2026930-8kerex.htm" target="_blank" rel="noopener">Resultado do 3T26 (SEC, 29/10/2026)</a></li>
-    <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001681459&amp;type=10-K" target="_blank" rel="noopener">Relatórios anuais 10-K na SEC</a> (história, segmentos, clientes, concorrentes)</li>
-    <li><a href="https://www.technipfmc.com/en/media/press-releases/" target="_blank" rel="noopener">Arquivo de press releases da empresa</a></li>
-    <li><a href="https://stockanalysis.com/stocks/fti/" target="_blank" rel="noopener">StockAnalysis — FTI</a> (cotação e analistas)</li>
-  </ul>
-</section>
-
-<!-- ============================================================ AJUDAR -->
-<section id="ajudar" class="tab prose" hidden>
-  <p class="asof">Estas são <b>ideias minhas para você</b>, não algo que a empresa pediu ou divulgou. Uma empresa de US$20+ bi não compra direto de um fundador sozinho; o caminho realista é pela <b>cadeia de fornecedores</b> dela.</p>
-
-  <div class="idea best">
-    <span class="tag">Melhor encaixe com o que você já faz</span>
-    <h2>1. Um SaaS para os pequenos fornecedores da TechnipFMC em Houston</h2>
-    <p>A TechnipFMC depende de centenas de oficinas, usinagens, caldeirarias, fornecedores de vedações e inspeção, muitas delas pequenas, perto de Houston. Para vender para ela, um fornecedor precisa:</p>
-    <ul>
-      <li>se cadastrar no <b>SAP Ariba</b> (Sourcing + SLP) e entrar na <b>Global Qualified Suppliers List</b>;</li>
-      <li>passar por auditorias <b>comercial, de qualidade (QMS) e de saúde e segurança (HSE)</b>;</li>
-      <li>cumprir as <b>Supplier Integrity Expectations</b> (anticorrupção, conflitos de interesse);</li>
-      <li>entregar a cada pedido a papelada técnica: certificados de material (MTRs), rastreabilidade, relatórios de inspeção, o “data book” final.</li>
-    </ul>
-    <p>Hoje isso costuma viver em planilhas, pastas e e-mails. A ideia é um <b>“Copperwood Supplier”</b>, no mesmo molde dos seus outros produtos para pequenos negócios:</p>
-    <ul>
-      <li>um cofre de certificados (ISO 9001, API Q1, API 6A/17D, seguros) com <b>aviso antes de vencer</b>;</li>
-      <li>um checklist por cliente (TechnipFMC, Baker Hughes, OneSubsea…) do que cada auditoria pede;</li>
-      <li>um pacote de documentos por pedido: gerar o data book em PDF a partir das fotos e dos certificados;</li>
-      <li>indicadores de HSE (horas trabalhadas, incidentes) prontos para o questionário anual;</li>
-      <li>um painel de prazos e não conformidades abertas.</li>
-    </ul>
-    <p><b>Como validar em 30 dias:</b> entreviste 10 fornecedores pequenos do Energy Corridor, Channelview e Pasadena. Pergunte quanto tempo gastam por auditoria e por data book. Se 5 disserem “isso me custa um funcionário”, existe produto. Não use a marca da TechnipFMC no produto; ele serve para fornecedores de qualquer petroleira.</p>
-    <p class="src">Fontes: <a href="https://www.technipfmc.com/en/services/suppliers/" target="_blank" rel="noopener">página de fornecedores da TechnipFMC</a> · <a href="https://www.technipfmc.com/media/0j0bswcw/supplier-user-guide-ariba-sourcing-and-slp-v1.pdf" target="_blank" rel="noopener">guia do fornecedor no Ariba (PDF)</a></p>
-  </div>
-
-  <div class="idea">
-    <h2>2. Virar fornecedor de software ou serviço</h2>
-    <p>Se você quiser vender algo direto (por exemplo, uma ferramenta interna ou um serviço de dados), o caminho formal é o mesmo: cadastro no Ariba e qualificação. Para software, conte com perguntas de segurança da informação e, desde 2026, de <b>governança de IA</b> (a empresa é certificada ISO 42001). Comece pequeno: um piloto pago numa unidade local costuma ser a porta de entrada.</p>
-  </div>
-
-  <div class="idea">
-    <h2>3. Trabalhar lá (ou como consultor)</h2>
-    <p>A empresa está investindo em software (Subsea Studio, gêmeos digitais, IA com governança). Perfis de engenharia de dados, software e IA aplicada à engenharia aparecem no site de carreiras, com Houston como um dos polos. Este caderno serve de prova de interesse e de estudo numa entrevista.</p>
-  </div>
-
-  <div class="idea">
-    <h2>4. Estudar como investidor</h2>
-    <p>Use a aba <b>Números</b> para acompanhar receita, caixa e recompra. Use a <b>Linha do tempo</b> filtrada por “Contratos” e “só contratos grandes” para ver se os pedidos estão vindo no ritmo prometido. O teste do próximo ano é simples: os pedidos de Subsea passam de ~US$3 bi por trimestre? Se sim, a tese de crescimento segue de pé.</p>
-  </div>
-
-  <h2>Próximos passos concretos</h2>
-  <ol>
-    <li>Ler o 10-K de 2025 (seções “Business” e “Risk Factors”), uns 40 minutos.</li>
-    <li>Ouvir a teleconferência do 4T26 em fevereiro de 2027 e anotar as perguntas dos analistas.</li>
-    <li>Fazer as 10 entrevistas com fornecedores de Houston (ideia 1) antes de escrever qualquer código.</li>
-    <li>Se a dor se confirmar: montar o MVP do cofre de certificados com aviso de vencimento, o recurso mais simples e o que mais se paga.</li>
-  </ol>
-</section>
-
 <!-- ============================================================ FONTES -->
 <section id="fontes" class="tab prose" hidden>
-  <h2>Como esta página se atualiza</h2>
-  <p>Todo dia às 11h17 UTC (8h17 em Brasília), um robô do GitHub Actions roda <code>copperwood-technipfmc/pipeline/update.py</code>, junta as novidades e faz um commit com os dados novos. Nada é apagado: as notícias se acumulam, e a linha do tempo só cresce.</p>
-  <div class="kpis small" id="meta"></div>
-  <h3>Fontes</h3>
+  <div class="pagehead"><h2>Fontes e atualização</h2><p>Todo dia às 11h17 UTC um robô do GitHub Actions roda <code>copperwood-technipfmc/pipeline/update.py</code>, junta as novidades e faz um commit. Nada é apagado: a linha do tempo só cresce.</p></div>
+  <div class="kpis" id="meta"></div>
+  <h3>De onde vêm os dados</h3>
   <ul class="srcs">
-    <li><a href="https://www.technipfmc.com/en/media/press-releases/" target="_blank" rel="noopener">Arquivo oficial de press releases</a>: tudo desde 2015, mais o tamanho de cada contrato lido na nota de rodapé do release.</li>
+    <li><a href="https://www.technipfmc.com/en/media/press-releases/" target="_blank" rel="noopener">Arquivo oficial de press releases</a>: tudo desde 2015, mais o tamanho de cada contrato lido na nota de rodapé.</li>
     <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001681459" target="_blank" rel="noopener">SEC EDGAR</a>: documentos oficiais (10-K, 10-Q, 8-K, proxy).</li>
     <li><a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0001681459.json" target="_blank" rel="noopener">SEC XBRL</a>: os números dos balanços.</li>
-    <li>Google Notícias e Bing Notícias (RSS): imprensa. Esses feeds só mostram as últimas semanas, então a parte de imprensa cresce a partir de dezembro de 2026.</li>
-    <li>Yahoo Finance: preço diário da ação. Se ele falhar num dia, fica o último preço salvo.</li>
+    <li>Google Notícias e Bing Notícias (RSS): imprensa. Esses feeds só mostram as últimas semanas, então a imprensa se acumula a partir de dez/2026.</li>
+    <li>Yahoo Finance: preço diário. Se falhar num dia, fica o último preço salvo.</li>
   </ul>
-  <h3>Limites conhecidos</h3>
+  <h3>Limites</h3>
   <ul>
-    <li>A classificação por assunto é automática (palavras-chave) e erra às vezes.</li>
-    <li>Links da imprensa passam pelo Google Notícias antes de chegar ao site original.</li>
-    <li>O GitHub pausa tarefas agendadas depois de 60 dias sem atividade no repositório. Como o próprio robô faz commits, isso não deve acontecer, mas vale conferir de vez em quando.</li>
+    <li>A classificação por assunto é automática e erra às vezes.</li>
+    <li>Os links da imprensa passam pelo Google Notícias.</li>
+    <li>O GitHub pausa tarefas agendadas após 60 dias sem atividade. Os commits diários do robô evitam isso.</li>
   </ul>
   <h3>Erros da última rodada</h3>
   <ul id="errs"></ul>
 </section>
 
 </main>
-<footer class="wrap foot">Caderno de estudo independente feito com dados públicos · sem afiliação com a TechnipFMC plc · <a href="../">copperwood.cloud</a></footer>
+<footer class="foot">Caderno de estudo independente feito com dados públicos · sem afiliação com a TechnipFMC plc · não é recomendação de investimento · <a href="../">copperwood.cloud</a></footer>
+</div>
 <div id="tip" role="tooltip" hidden></div>
 <script type="module" src="app.js"></script>
 </body>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Copperwood">
+  <rect width="64" height="64" rx="12" fill="#051C2C"/>
+  <g fill="none" stroke="#C8834B" stroke-linecap="round">
+    <path d="M45 19.5A18 18 0 1 0 45 44.5" stroke-width="4.5"/>
+    <path d="M40 25A10.5 10.5 0 1 0 40 39" stroke-width="3" opacity=".75"/>
+    <path d="M35.5 29.5A4 4 0 1 0 35.5 34.5" stroke-width="2.4" opacity=".5"/>
+  </g>
+</svg>

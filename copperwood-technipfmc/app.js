@@ -21,15 +21,23 @@ const items = news?.items || [];
 
 // ------------------------------------------------------------------ tabs
 const tabs = [...document.querySelectorAll('.tab')];
+// old tab links (#numeros, #alta…) land on the matching chapter
+const OLD = { numeros: 'c7', alta: 'c4', estudo: 'c1', ajudar: 'c10' };
 function show() {
-  const id = (location.hash || '#linha').slice(1);
-  const tab = tabs.find(t => t.id === id) ? id : 'linha';
+  const id = location.hash.slice(1);
+  const welcome = !id || id === 'inicio';
+  $('#wel').hidden = !welcome; $('#site').hidden = welcome;
+  if (welcome) { scrollTo(0, 0); drawSpark(); return; }
+  const chapter = /^c\d+$/.test(id) ? id : OLD[id];
+  const tab = chapter ? 'leitura' : (tabs.find(t => t.id === id) ? id : 'leitura');
   tabs.forEach(t => t.hidden = t.id !== tab);
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
-  if (tab === 'numeros') drawCharts();
-  if (tab === 'alta') drawAlta();
+  $('.progress').hidden = tab !== 'leitura';
+  if (tab === 'leitura') { drawCharts(); drawAlta(); }
+  if (chapter) requestAnimationFrame(() => $('#' + chapter)?.scrollIntoView());
+  else scrollTo(0, 0);
 }
-addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
+addEventListener('hashchange', show);
 
 // ------------------------------------------------------------------ header
 if (meta?.updated) {
@@ -153,7 +161,6 @@ function kpis() {
   return tiles.map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
 }
 $('#kpis').innerHTML = kpis();
-$('#kpis2').innerHTML = kpis();
 
 function annual() {
   const ys = Object.keys(Y).filter(y => +y >= 2016).sort().reverse();
@@ -256,7 +263,7 @@ function line(el, pts, { fmt = moneyShort, marks = [], unit = '', zero = true } 
 
 let range = 5;
 function drawCharts() {
-  if ($('#numeros').hidden || !lastQ) return;
+  if ($('#leitura').hidden || !lastQ) return;
   const from = range === 5 ? String(+lastQ.slice(0, 4) - 5) + lastQ.slice(4) : '0000';
   $('#rangeNote').textContent = range === 5 ? '' : 'Antes de 2019 os números incluem a Technip Energies (2017–18) ou só a FMC Technologies (2016): não compare direto com os anos recentes.';
   const qs = qKeys.filter(q => q > from);
@@ -280,7 +287,7 @@ document.querySelector('.range').addEventListener('click', e => {
   document.querySelectorAll('.range button').forEach(x => x.classList.toggle('on', x === b));
   drawCharts();
 });
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { drawCharts(); if (!$('#alta').hidden) drawAlta(); }, 150); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { drawCharts(); if (!$('#leitura').hidden) drawAlta(); if (!$('#wel').hidden) drawSpark(); }, 150); });
 
 // ------------------------------------------------------------------ pipeline tab
 if (meta) {
@@ -294,5 +301,58 @@ if (meta) {
   $('#errs').innerHTML = (meta.errors || []).length ? meta.errors.map(e => `<li><code>${esc(e)}</code></li>`).join('') : '<li>Nenhum.</li>';
 }
 
+// ------------------------------------------------------------------ welcome screen
+function drawSpark() {
+  const el = $('#spark'), rows = (px?.rows || []).filter(r => r[0] >= '2021-12-31');
+  const W = el.clientWidth, H = el.clientHeight; if (!W || rows.length < 2) return;
+  const lo = Math.min(...rows.map(r => r[1])), hi = Math.max(...rows.map(r => r[1]));
+  const step = Math.max(1, Math.floor(rows.length / W));
+  const pts = rows.filter((_, i) => i % step === 0 || i === rows.length - 1).map((r, i, a) => [i / (a.length - 1) * (W - 8) + 4, 6 + (1 - (r[1] - lo) / (hi - lo)) * (H - 26)]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+  const lp = pts[pts.length - 1];
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8834b" stop-opacity=".35"/><stop offset="1" stop-color="#c8834b" stop-opacity="0"/></linearGradient></defs>` +
+    `<path d="${d}L${lp[0]},${H - 20}L4,${H - 20}Z" fill="url(#sg)"/><path d="${d}" fill="none" stroke="#c8834b" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${lp[0]}" cy="${lp[1]}" r="4" fill="#c8834b" stroke="#fff" stroke-width="2"/>` +
+    `<text x="4" y="${H - 4}">${fmtDate(rows[0][0])} · US$${nf(rows[0][1], 2)}</text><text x="${W - 4}" y="${H - 4}" text-anchor="end">US$${nf(rows[rows.length - 1][1], 2)} hoje</text></svg>`;
+}
+{
+  const r = px?.rows || [], pl = r[r.length - 1];
+  const p21 = r.filter(x => x[0] <= '2021-12-31').pop();
+  if (p21 && pl) $('#welMult').innerHTML = `<b>${nf(pl[1] / p21[1], 1)}×</b><span>de US$${nf(p21[1], 2)} no fim de 2021 para US$${nf(pl[1], 2)}</span>`;
+  const lp = P[lastP] || {};
+  $('#welTrio').innerHTML = [
+    ['Carteira', money(lp.backlog), 'contratada'],
+    ['Lucro', money(last4('net_income')), 'últimos 12 meses'],
+    ['Caixa livre', live.ttmFcf, 'últimos 12 meses'],
+  ].map(([l, v, d]) => `<div><small>${l}</small><b>${v}</b><span>${d}</span></div>`).join('');
+  const fresh = items.filter(x => x.kind !== 'sec' && x.cat !== 'market' && x.cat !== 'other').slice(0, 3);
+  $('#welNews').innerHTML = fresh.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><small>${fmtDate(x.date)} · ${KINDS[x.kind]}${x.size ? ' · ' + x.size : ''}</small>${esc(x.title)}</a>`).join('');
+  if (meta?.updated) $('#welUpd').textContent = `Atualizado em ${new Date(meta.updated.replace('Z', ':00Z')).toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'short' })} · ${items.length.toLocaleString('pt-BR')} itens na linha do tempo`;
+}
+
+// ------------------------------------------------------------------ chapters: index, progress, next
+const chaps = [...document.querySelectorAll('.chap')];
+$('#toc').innerHTML = chaps.map((c, i) => `<li><a href="#${c.id}" data-c="${c.id}"><span>${i + 1}</span>${c.dataset.t}</a></li>`).join('');
+chaps.forEach((c, i) => {
+  c.querySelector('h2').insertAdjacentHTML('beforebegin', `<p class="chapno">Capítulo ${i + 1} de ${chaps.length}</p>`);
+  const nx = chaps[i + 1];
+  c.insertAdjacentHTML('beforeend', nx
+    ? `<a class="next" href="#${nx.id}"><small>Próximo capítulo</small><b>${i + 2}. ${nx.dataset.t} →</b></a>`
+    : `<a class="next" href="#linha"><small>Fim da leitura</small><b>Explorar a linha do tempo →</b></a>`);
+});
+const tocLinks = [...document.querySelectorAll('#toc a')];
+function onScroll() {
+  if ($('#leitura').hidden) return;
+  const r = $('.chapters').getBoundingClientRect();
+  $('#prog').style.width = Math.min(100, Math.max(0, -r.top / Math.max(1, r.height - innerHeight) * 100)) + '%';
+  let cur = chaps[0];
+  for (const c of chaps) if (c.getBoundingClientRect().top < 170) cur = c;
+  tocLinks.forEach(a => {
+    const on = a.dataset.c === cur.id;
+    if (on && !a.classList.contains('on') && innerWidth < 900) a.parentNode.parentNode.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
+    a.classList.toggle('on', on);
+  });
+}
+addEventListener('scroll', onScroll, { passive: true });
+
 drawAlta = setupAlta({ fin, px, showTip, hideTip });
-drawYears(); drawFeed(); show();
+drawYears(); drawFeed(); show(); onScroll();

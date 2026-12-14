@@ -79,7 +79,7 @@ export function setupAlta({ fin, px, showTip, hideTip }) {
     F.forEach((f, i) => {
       const w = Math.max(0, f.share) / sum * iw;
       s += `<rect class="hit" data-i="${i}" x="${x + (i ? 1 : 0)}" y="${top}" width="${Math.max(1, w - (i ? 2 : 0))}" height="${bh}" rx="4" fill="${f.c}"/>`;
-      if (w > 64) s += `<text x="${x + w / 2}" y="${top + bh / 2 + 5}" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">${nf(f.share * 100, 0)}% · ${nf(f.f, 1)}×</text>`;
+      if (w > 30) s += `<text x="${x + w / 2}" y="${top + bh / 2 + 5}" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">${nf(f.share * 100, 0)}%${w > 80 ? ' · ' + nf(f.f, 1) + '×' : ''}</text>`;
       x += w;
     });
     s += `<text x="${L}" y="18" style="font-size:12px;fill:var(--ink2)">US$${nf(p0[1], 2)} (fim de 2021)</text><text x="${W - R}" y="18" text-anchor="end" style="font-size:12px;fill:var(--ink2)">US$${nf(last[1], 2)} (hoje) = ${nf(total, 1)}×</text>`;
