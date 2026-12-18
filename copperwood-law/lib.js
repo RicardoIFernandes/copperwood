@@ -15,5 +15,5 @@ export const when=t=>new Date(t*1000).toLocaleString('pt-BR',{day:'2-digit',mont
 export const ago=t=>{const s=Date.now()/1000-t;return s<90?'agora':s<3600?`${s/60|0} min`:s<86400?`${s/3600|0} h`:`${s/86400|0} d`};
 export const phone=p=>{const m=/^55(\d\d)(\d{4,5})(\d{4})$/.exec(p||'');return m?`(${m[1]}) ${m[2]}-${m[3]}`:p||''};
 export const doc=v=>{const d=(v||'').toUpperCase().replace(/[^0-9A-Z]/g,'');return d.length===11?d.replace(/(...)(...)(...)(..)/,'$1.$2.$3-$4'):d.length===14?d.replace(/(..)(...)(...)(....)(..)/,'$1.$2.$3/$4-$5'):v||''};
-export const formData=f=>Object.fromEntries([...f.elements].filter(e=>e.name).map(e=>[e.name,e.type==='checkbox'?e.checked:e.value]));
+export const formData=f=>Object.fromEntries([...f.elements].filter(e=>e.name&&!(e.type==='radio'&&!e.checked)).map(e=>[e.name,e.type==='checkbox'?e.checked:e.value]));
 export async function busy(btn,fn){if(btn?.disabled)return;if(btn)btn.disabled=true;try{return await fn()}catch(e){toast(e.message,true)}finally{if(btn)btn.disabled=false}}
